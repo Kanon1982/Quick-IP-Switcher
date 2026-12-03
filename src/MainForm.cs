@@ -40,6 +40,8 @@ namespace QuickIpSwitcher
         private readonly Label statusLabel;
         private readonly Timer autoSaveTimer;
         private readonly ToolTip toolTip;
+        private readonly NotifyIcon trayIcon;
+        private readonly ContextMenuStrip trayMenu;
         private readonly Dictionary<string, ToolStripMenuItem> languageMenuItems;
         private ToolStripMenuItem languageMenu;
 
@@ -47,6 +49,8 @@ namespace QuickIpSwitcher
         private int setScrollOffset;
         private bool loadingControls;
         private bool closingAfterSave;
+        private bool hidingToTray;
+        private bool explicitExitRequested;
 
         private const int WsExComposited = 0x02000000;
 
@@ -81,6 +85,30 @@ namespace QuickIpSwitcher
 
             toolTip = new ToolTip();
             toolTip.AutoPopDelay = 5000;
+
+            trayMenu = new ContextMenuStrip();
+            ToolStripMenuItem showFromTrayItem = new ToolStripMenuItem();
+            Localization.BindItem(showFromTrayItem, "tray_open");
+            showFromTrayItem.Click += delegate { ShowFromTray(); };
+            trayMenu.Items.Add(showFromTrayItem);
+            ToolStripMenuItem exitFromTrayItem = new ToolStripMenuItem();
+            Localization.BindItem(exitFromTrayItem, "tray_exit");
+            exitFromTrayItem.Click += delegate { RequestExit(); };
+            trayMenu.Items.Add(exitFromTrayItem);
+
+            trayIcon = new NotifyIcon();
+            trayIcon.Icon = Icon;
+            trayIcon.Text = Localization.T("main_window_title");
+            trayIcon.ContextMenuStrip = trayMenu;
+            trayIcon.MouseClick += delegate(object sender, MouseEventArgs e)
+            {
+                if (e.Button == MouseButtons.Left)
+                {
+                    ShowFromTray();
+                }
+            };
+            trayIcon.DoubleClick += delegate { ShowFromTray(); };
+            trayIcon.Visible = false;
 
             TableLayoutPanel rootLayout = new TableLayoutPanel();
             rootLayout.Dock = DockStyle.Fill;
@@ -217,7 +245,7 @@ namespace QuickIpSwitcher
 
             Button exitButton = AddActionButton(actionButtons, "退出", false);
             Localization.Bind(exitButton, "button_exit");
-            exitButton.Click += delegate { Close(); };
+            exitButton.Click += delegate { RequestExit(); };
 
             Panel contentPanel = new Panel();
             contentPanel.Dock = DockStyle.Fill;
@@ -452,6 +480,12 @@ namespace QuickIpSwitcher
             LoadProfileToEditor();
             UiTheme.EnableDoubleBuffering(this);
             Localization.Apply(this);
+            FormClosed += delegate
+            {
+                trayIcon.Visible = false;
+                trayIcon.Dispose();
+                trayMenu.Dispose();
+            };
             ResizeEnd += delegate
             {
                 Invalidate(true);
@@ -480,7 +514,7 @@ namespace QuickIpSwitcher
                 EnsureSelectedSetVisible();
                 if (this.startMinimized)
                 {
-                    WindowState = FormWindowState.Minimized;
+                    BeginInvoke(new MethodInvoker(HideToTray));
                 }
             };
         }
@@ -505,7 +539,7 @@ namespace QuickIpSwitcher
             fileMenu.DropDownItems.Add(new ToolStripSeparator());
             ToolStripMenuItem exitItem = new ToolStripMenuItem();
             Localization.BindItem(exitItem, "menu_exit");
-            exitItem.Click += delegate { Close(); };
+            exitItem.Click += delegate { RequestExit(); };
             fileMenu.DropDownItems.Add(exitItem);
             menu.Items.Add(fileMenu);
 
@@ -550,7 +584,7 @@ namespace QuickIpSwitcher
                 MessageBox.Show(
                     Localization.F(
                         "about_body",
-                        "v1.0.0",
+                        "v1.0.1",
                         SettingsStore.SettingsFilePath),
                     Localization.T("about_title"),
                     MessageBoxButtons.OK,
@@ -589,6 +623,8 @@ namespace QuickIpSwitcher
             applicationSettings.Language = normalized;
             Localization.SetLanguage(normalized);
             Localization.Apply(this);
+            Localization.Apply(trayMenu);
+            trayIcon.Text = Localization.T("main_window_title");
             UpdateLanguageMenuChecks();
             UpdateSetCountDisplay();
             RebuildSetButtons();
@@ -1721,12 +1757,30 @@ namespace QuickIpSwitcher
             {
                 Invalidate(true);
             }
+
+            if (WindowState == FormWindowState.Minimized &&
+                Visible &&
+                !hidingToTray &&
+                !closingAfterSave)
+            {
+                hidingToTray = true;
+                BeginInvoke(new MethodInvoker(HideToTray));
+            }
         }
 
         private void MainFormClosing(object sender, FormClosingEventArgs e)
         {
             if (closingAfterSave)
             {
+                return;
+            }
+
+            if (!explicitExitRequested &&
+                e.CloseReason == CloseReason.UserClosing &&
+                applicationSettings.CloseToTray)
+            {
+                e.Cancel = true;
+                BeginInvoke(new MethodInvoker(HideToTray));
                 return;
             }
 
@@ -1768,6 +1822,40 @@ namespace QuickIpSwitcher
                     e.Cancel = true;
                 }
             }
+        }
+
+        private void HideToTray()
+        {
+            if (!Visible)
+            {
+                trayIcon.Visible = true;
+                hidingToTray = false;
+                return;
+            }
+
+            autoSaveTimer.Stop();
+            SaveCurrentProfile();
+            SaveApplicationSettings(false);
+            Hide();
+            ShowInTaskbar = false;
+            trayIcon.Visible = true;
+            hidingToTray = false;
+        }
+
+        private void ShowFromTray()
+        {
+            trayIcon.Visible = false;
+            ShowInTaskbar = true;
+            Show();
+            WindowState = FormWindowState.Normal;
+            Activate();
+            BringToFront();
+        }
+
+        private void RequestExit()
+        {
+            explicitExitRequested = true;
+            Close();
         }
     }
 }

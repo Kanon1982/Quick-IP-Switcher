@@ -160,13 +160,21 @@ namespace QuickIpSwitcher
             Add("option_hide_success", "Do not show a message after a successful Apply", "应用成功后不显示提示", "套用成功後不顯示提示", "सफलतापूर्वक लागू होने पर संदेश न दिखाएँ", "No mostrar mensaje tras aplicar correctamente", "عدم عرض رسالة بعد التطبيق بنجاح");
             Add("option_ask_load", "Ask before loading current network settings", "加载当前网络设置前询问", "讀取目前網路設定前詢問", "वर्तमान नेटवर्क सेटिंग्स पढ़ने से पहले पूछें", "Preguntar antes de cargar la configuración actual", "السؤال قبل تحميل إعدادات الشبكة الحالية");
             Add("option_ask_exit", "Ask before exiting the application", "退出程序前询问", "結束程式前詢問", "ऐप बंद करने से पहले पूछें", "Preguntar antes de salir", "السؤال قبل الخروج من التطبيق");
+            Add("close_behavior_group", "Close button behavior", "关闭按钮行为", "關閉按鈕行為", "बंद बटन का व्यवहार", "Comportamiento del botón cerrar", "سلوك زر الإغلاق");
+            Add("option_close_to_tray", "Minimize to the notification area when the close button is clicked", "点击右上角关闭按钮时最小化到通知区域", "按一下右上角關閉按鈕時最小化到通知區域", "बंद बटन क्लिक करने पर सूचना क्षेत्र में छोटा करें", "Minimizar al área de notificación al cerrar", "التصغير إلى منطقة الإشعارات عند النقر على زر الإغلاق");
+            Add("option_exit_on_close", "Exit the application when the close button is clicked", "点击右上角关闭按钮时直接退出程序", "按一下右上角關閉按鈕時直接結束程式", "बंद बटन क्लिक करने पर ऐप बंद करें", "Salir de la aplicación al cerrar", "الخروج من التطبيق عند النقر على زر الإغلاق");
             Add("startup_group", "Start with Windows", "随 Windows 启动", "隨 Windows 啟動", "Windows के साथ शुरू करें", "Iniciar con Windows", "البدء مع Windows");
             Add("auto_start", "Start Quick IP Switcher at sign-in", "开机时自动启动 Quick IP Switcher", "登入時自動啟動 Quick IP Switcher", "साइन-इन पर Quick IP Switcher शुरू करें", "Iniciar Quick IP Switcher al entrar", "بدء Quick IP Switcher عند تسجيل الدخول");
+            Add("startup_elevated", "Start with administrator privileges at sign-in", "使用管理员权限开机自启", "使用系統管理員權限開機自啟", "साइन-इन पर व्यवस्थापक अधिकारों के साथ शुरू करें", "Iniciar con privilegios de administrador al entrar", "البدء بامتيازات المسؤول عند تسجيل الدخول");
             Add("startup_note", "Windows may show a UAC administrator prompt at sign-in.", "登录 Windows 时可能显示 UAC 管理员权限确认窗口。", "登入 Windows 時可能顯示 UAC 系統管理員權限確認視窗。", "साइन-इन पर Windows UAC व्यवस्थापक संकेत दिखा सकता है।", "Windows puede mostrar un aviso UAC al iniciar sesión.", "قد يعرض Windows مطالبة UAC للمسؤول عند تسجيل الدخول.");
             Add("save", "Save", "保存", "儲存", "सहेजें", "Guardar", "حفظ");
             Add("cancel", "Cancel", "取消", "取消", "रद्द करें", "Cancelar", "إلغاء");
             Add("startup_save_failed", "Unable to save startup setting:\r\n\r\n{0}", "无法保存启动设置：\r\n\r\n{0}", "無法儲存啟動設定：\r\n\r\n{0}", "स्टार्टअप सेटिंग सहेजी नहीं जा सकी:\r\n\r\n{0}", "No se pudo guardar el inicio automático:\r\n\r\n{0}", "تعذر حفظ إعداد بدء التشغيل:\r\n\r\n{0}");
             Add("settings_failed_title", "Settings failed", "设置失败", "設定失敗", "सेटिंग्स विफल", "Error de configuración", "فشل الإعداد");
+            Add("startup_task_failed", "Unable to create the administrator auto-start task.", "无法创建管理员权限开机自启任务。", "無法建立系統管理員權限開機自啟工作。", "व्यवस्थापक ऑटो-स्टार्ट कार्य नहीं बनाया जा सका।", "No se pudo crear la tarea de inicio como administrador.", "تعذر إنشاء مهمة بدء التشغيل بامتيازات المسؤول.");
+            Add("startup_task_timeout", "The scheduled-task command timed out.", "计划任务命令执行超时。", "排程工作命令逾時。", "शेड्यूल्ड-टास्क कमांड का समय समाप्त हुआ।", "Se agotó el tiempo del comando de tarea programada.", "انتهت مهلة أمر المهمة المجدولة.");
+            Add("tray_open", "Open Quick IP Switcher", "打开 Quick IP Switcher", "開啟 Quick IP Switcher", "Quick IP Switcher खोलें", "Abrir Quick IP Switcher", "فتح Quick IP Switcher");
+            Add("tray_exit", "Exit Quick IP Switcher", "退出 Quick IP Switcher", "結束 Quick IP Switcher", "Quick IP Switcher बंद करें", "Salir de Quick IP Switcher", "الخروج من Quick IP Switcher");
             Add("rename_window_title", "Rename Profile", "重命名配置文件", "重新命名設定檔", "प्रोफ़ाइल का नाम बदलें", "Cambiar nombre del perfil", "إعادة تسمية ملف التعريف");
             Add("rename_title", "Rename SET", "重命名 SET", "重新命名 SET", "SET का नाम बदलें", "Cambiar nombre del conjunto", "إعادة تسمية المجموعة");
             Add("rename_prompt", "Enter a new profile name (maximum 24 characters)", "输入新的配置文件名称（最多 24 个字符）", "輸入新的設定檔名稱（最多 24 個字元）", "नया प्रोफ़ाइल नाम दर्ज करें (अधिकतम 24 अक्षर)", "Introduce un nombre de perfil nuevo (máximo 24 caracteres)", "أدخل اسم ملف تعريف جديدًا (24 حرفًا كحد أقصى)");
@@ -295,6 +303,8 @@ namespace QuickIpSwitcher
             Extend("tooltip_max", "SET の上限 30 個に達しました。", "SET 최대 30개에 도달했습니다.", "La limite de 30 ensembles est atteinte.", "Das Maximum von 30 SETs ist erreicht.", "Достигнут предел 30 наборов.");
             Extend("context_rename", "名前変更...", "이름 바꾸기...", "Renommer...", "Umbenennen...", "Переименовать...");
             Extend("context_delete", "削除", "삭제", "Supprimer", "Löschen", "Удалить");
+            Extend("tray_open", "Quick IP Switcher を開く", "Quick IP Switcher 열기", "Ouvrir Quick IP Switcher", "Quick IP Switcher öffnen", "Открыть Quick IP Switcher");
+            Extend("tray_exit", "Quick IP Switcher を終了", "Quick IP Switcher 종료", "Quitter Quick IP Switcher", "Quick IP Switcher beenden", "Выйти из Quick IP Switcher");
             Extend("settings_window_title", "設定 - Quick IP Switcher", "설정 - Quick IP Switcher", "Paramètres - Quick IP Switcher", "Einstellungen - Quick IP Switcher", "Настройки - Quick IP Switcher");
             Extend("settings_title", "アプリケーション設定", "애플리케이션 설정", "Paramètres de l'application", "Anwendungseinstellungen", "Параметры приложения");
             Extend("settings_description", "設定の切り替え、読み込み、終了時の動作を選択します。", "구성 전환, 불러오기 및 종료 동작을 선택합니다.", "Choisissez le comportement de changement, lecture et sortie.", "Verhalten beim Wechseln, Laden und Beenden wählen.", "Выберите поведение при переключении, загрузке и выходе.");
@@ -302,13 +312,19 @@ namespace QuickIpSwitcher
             Extend("option_hide_success", "正常に適用した後にメッセージを表示しない", "성공적으로 적용한 후 메시지 표시 안 함", "Ne pas afficher de message après une application réussie", "Nach erfolgreichem Anwenden keine Meldung anzeigen", "Не показывать сообщение после успешного применения");
             Extend("option_ask_load", "現在のネットワーク設定を読み込む前に確認", "현재 네트워크 설정을 불러오기 전에 확인", "Demander avant de charger les paramètres actuels", "Vor dem Laden aktueller Netzwerkeinstellungen fragen", "Спрашивать перед загрузкой текущих настроек");
             Extend("option_ask_exit", "アプリ終了前に確認", "앱 종료 전에 확인", "Demander avant de quitter", "Vor dem Beenden fragen", "Спрашивать перед выходом");
+            Extend("close_behavior_group", "閉じるボタンの動作", "닫기 버튼 동작", "Comportement du bouton Fermer", "Verhalten der Schließen-Schaltfläche", "Поведение кнопки закрытия");
+            Extend("option_close_to_tray", "閉じるボタンを押したら通知領域に最小化", "닫기 버튼을 누르면 알림 영역으로 최소화", "Réduire dans la zone de notification lors de la fermeture", "Beim Schließen in den Infobereich minimieren", "Сворачивать в область уведомлений при закрытии");
+            Extend("option_exit_on_close", "閉じるボタンを押したらアプリを終了", "닫기 버튼을 누르면 앱 종료", "Quitter l'application lors de la fermeture", "Beim Schließen die Anwendung beenden", "Завершать приложение при закрытии");
             Extend("startup_group", "Windows と共に起動", "Windows 시작 시 실행", "Démarrer avec Windows", "Mit Windows starten", "Запускать вместе с Windows");
             Extend("auto_start", "サインイン時に Quick IP Switcher を起動", "로그인 시 Quick IP Switcher 시작", "Démarrer Quick IP Switcher à l'ouverture de session", "Quick IP Switcher bei Anmeldung starten", "Запускать Quick IP Switcher при входе");
+            Extend("startup_elevated", "サインイン時に管理者権限で起動", "로그인 시 관리자 권한으로 시작", "Démarrer avec les privilèges administrateur à l'ouverture de session", "Bei der Anmeldung mit Administratorrechten starten", "Запускать при входе с правами администратора");
             Extend("startup_note", "サインイン時に Windows の UAC 管理者確認が表示される場合があります。", "로그인 시 Windows UAC 관리자 확인이 표시될 수 있습니다.", "Windows peut afficher une demande UAC à l'ouverture de session.", "Windows kann bei der Anmeldung eine UAC-Abfrage anzeigen.", "Windows может запросить подтверждение UAC при входе.");
             Extend("save", "保存", "저장", "Enregistrer", "Speichern", "Сохранить");
             Extend("cancel", "キャンセル", "취소", "Annuler", "Abbrechen", "Отмена");
             Extend("startup_save_failed", "スタートアップ設定を保存できません:\r\n\r\n{0}", "시작 설정을 저장할 수 없습니다:\r\n\r\n{0}", "Impossible d'enregistrer le démarrage automatique :\r\n\r\n{0}", "Starteinstellung konnte nicht gespeichert werden:\r\n\r\n{0}", "Не удалось сохранить параметр автозапуска:\r\n\r\n{0}");
             Extend("settings_failed_title", "設定エラー", "설정 실패", "Échec des paramètres", "Einstellungsfehler", "Ошибка настроек");
+            Extend("startup_task_failed", "管理者権限の自動起動タスクを作成できません。", "관리자 권한 자동 시작 작업을 만들 수 없습니다.", "Impossible de créer la tâche de démarrage administrateur.", "Die Administrator-Autostartaufgabe konnte nicht erstellt werden.", "Не удалось создать задачу автозапуска с правами администратора.");
+            Extend("startup_task_timeout", "タスク スケジューラのコマンドがタイムアウトしました。", "작업 스케줄러 명령 시간이 초과되었습니다.", "Délai dépassé pour la commande du Planificateur de tâches.", "Zeitüberschreitung beim Aufgabenplanungsbefehl.", "Истекло время ожидания команды планировщика заданий.");
             Extend("rename_window_title", "プロファイル名の変更", "프로필 이름 바꾸기", "Renommer le profil", "Profil umbenennen", "Переименование профиля");
             Extend("rename_title", "SET 名を変更", "SET 이름 바꾸기", "Renommer le SET", "SET umbenennen", "Переименовать SET");
             Extend("rename_prompt", "新しいプロファイル名を入力してください（最大 24 文字）", "새 프로필 이름을 입력하세요(최대 24자).", "Saisissez un nouveau nom de profil (24 caractères maximum)", "Neuen Profilnamen eingeben (maximal 24 Zeichen)", "Введите новое имя профиля (не более 24 символов)");
@@ -586,10 +602,10 @@ namespace QuickIpSwitcher
                 }
             }
 
-            MenuStrip menu = control as MenuStrip;
-            if (menu != null)
+            ToolStrip toolStrip = control as ToolStrip;
+            if (toolStrip != null)
             {
-                ApplyItems(menu.Items);
+                ApplyItems(toolStrip.Items);
             }
 
             for (int i = 0; i < control.Controls.Count; i++)

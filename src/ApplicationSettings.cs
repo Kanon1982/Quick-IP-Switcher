@@ -75,6 +75,7 @@ namespace QuickIpSwitcher
             AskBeforeLoadCurrent = true;
             AskBeforeExit = true;
             Language = Localization.English;
+            CloseToTray = true;
         }
 
         public string SelectedAdapterId { get; set; }
@@ -83,6 +84,7 @@ namespace QuickIpSwitcher
         public bool AskBeforeLoadCurrent { get; set; }
         public bool AskBeforeExit { get; set; }
         public string Language { get; set; }
+        public bool CloseToTray { get; set; }
         public List<ProfileSet> Sets { get; private set; }
 
         public static ApplicationSettings CreateDefault()
@@ -160,6 +162,9 @@ namespace QuickIpSwitcher
                         true);
                     settings.Language = Localization.NormalizeLanguage(
                         optionsElement.GetAttribute("language"));
+                    settings.CloseToTray = ReadBoolean(
+                        optionsElement.GetAttribute("closeToTray"),
+                        true);
                 }
 
                 int selectedIndex;
@@ -267,6 +272,9 @@ namespace QuickIpSwitcher
                 writer.WriteAttributeString(
                     "language",
                     Localization.NormalizeLanguage(settings.Language));
+                writer.WriteAttributeString(
+                    "closeToTray",
+                    ToInvariant(settings.CloseToTray));
                 writer.WriteEndElement();
 
                 writer.WriteStartElement("sets");

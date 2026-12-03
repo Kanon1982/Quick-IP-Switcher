@@ -11,6 +11,8 @@ Download the latest portable package from [GitHub Releases](https://github.com/K
 ## Features
 
 - Select any configurable Windows IPv4 network adapter.
+- Minimize the window to the Windows notification area without closing the application.
+- Choose whether the window close button minimizes to the notification area or exits the application.
 - Built-in support for English, Simplified Chinese, Traditional Chinese, Hindi, Spanish, Modern Standard Arabic, Japanese, Korean, French, German, and Russian.
 - Switch languages immediately from `Language / 语言`; the selection is saved and restored on the next launch.
 - Configure an IP address automatically through DHCP or manually specify the IP address, subnet mask, and default gateway.
@@ -25,7 +27,7 @@ Download the latest portable package from [GitHub Releases](https://github.com/K
 - Prevent resize artifacts with solid-color rendering, compositing, double buffering, and complete resize redraws.
 - Scroll SET tabs with the `<` and `>` buttons when more profiles are available.
 - Optionally prompt before loading current settings or exiting, and optionally hide successful Apply notifications.
-- Enable or disable automatic startup with Windows.
+- Enable or disable automatic startup with Windows, including an optional elevated startup mode that uses Windows Task Scheduler.
 - Keep all application data in the same directory as the executable.
 
 ## Languages
