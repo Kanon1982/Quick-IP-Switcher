@@ -12,10 +12,10 @@
 
 | 操作系统 | 推荐文件 | 运行环境 |
 | --- | --- | --- |
-| Windows 10 22H2 / Windows 11 | `QuickIpSwitcher.exe` 或 `net48` 压缩包 | .NET Framework 4.8 |
-| Windows 7 | `QuickIpSwitcher-net35.exe` 或 `net35` 压缩包 | Windows 7 自带的 .NET Framework 3.5 |
+| Windows 10 22H2 / Windows 11 | `QuickIpSwitcher_i86_x64_win10-win11.exe` | .NET Framework 4.8 |
+| Windows 7 | `QuickIpSwitcher_i86_x64_win7.exe` | Windows 7 自带的 .NET Framework 3.5 |
 
-v1.1.0 的两个压缩包均包含英文和中文 README。
+每个版本均为独立的绿色便携 EXE，不再提供 ZIP 压缩包。
 
 ## v1.1.0 新变化
 
@@ -76,19 +76,17 @@ v1.1.0 的两个压缩包均包含英文和中文 README。
 
 ## 运行
 
-1. 将完整 ZIP 压缩包解压到一个可写文件夹。
-2. 运行 `QuickIpSwitcher.exe`。
+1. 将下载的 EXE 放入一个可写文件夹。
+2. 根据系统运行 `QuickIpSwitcher_i86_x64_win10-win11.exe` 或 `QuickIpSwitcher_i86_x64_win7.exe`。
 3. 在 Windows UAC 提示中允许管理员权限。
 4. 选择网络适配器并配置 IP、DNS。
 5. 点击“应用”；当前选择的网络适配器会随该 SET 一起保存。
-
-请先把压缩包完整解压后再运行，不要直接在压缩包预览中启动 EXE。
 
 程序需要管理员权限，启动时 Windows 会显示 UAC 确认窗口。写入网络设置使用 Windows 自带的管理 API 和 `netsh`。
 
 ## 绿色便携存储
 
-- `settings.xml` 生成在 `QuickIpSwitcher.exe` 同目录。
+- `settings.xml` 生成在程序 EXE 同目录。
 - 自动保存临时文件和错误备份也位于 EXE 所在目录。
 - 不向 `%AppData%` 写入新的配置。
 - 首次运行新版时会自动迁移旧版 `%AppData%\QuickIpSwitcher` 配置。

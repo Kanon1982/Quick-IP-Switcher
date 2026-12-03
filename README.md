@@ -12,10 +12,10 @@ Download from [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/r
 
 | Operating system | Recommended file | Runtime |
 | --- | --- | --- |
-| Windows 10 22H2 / Windows 11 | `QuickIpSwitcher.exe` or the `net48` ZIP | .NET Framework 4.8 |
-| Windows 7 | `QuickIpSwitcher-net35.exe` or the `net35` ZIP | .NET Framework 3.5, included with Windows 7 |
+| Windows 10 22H2 / Windows 11 | `QuickIpSwitcher_i86_x64_win10-win11.exe` | .NET Framework 4.8 |
+| Windows 7 | `QuickIpSwitcher_i86_x64_win7.exe` | .NET Framework 3.5, included with Windows 7 |
 
-The v1.1.0 ZIP packages also include both the English and Chinese README files.
+Each download is a standalone portable EXE. ZIP packages are no longer published.
 
 ## What's new in v1.1.0
 
@@ -73,13 +73,11 @@ English is the default language. All translations are compiled into the executab
 
 ## Run the application
 
-1. Extract the complete ZIP package to a writable folder.
-2. Run `QuickIpSwitcher.exe`.
+1. Place the downloaded EXE in a writable folder.
+2. Run `QuickIpSwitcher_i86_x64_win10-win11.exe` or `QuickIpSwitcher_i86_x64_win7.exe` as appropriate.
 3. Accept the Windows UAC administrator prompt.
 4. Select the target network adapter and configure IP and DNS settings.
 5. Click Apply. The selected adapter is saved with that SET.
-
-Do not run the executable directly from ZIP preview; extract it first.
 
 The application requires administrator privileges because changing network settings requires elevation. Network changes use Windows' built-in `netsh` and management APIs.
 
@@ -87,7 +85,7 @@ The application requires administrator privileges because changing network setti
 
 This is a portable application:
 
-- `settings.xml` is created next to `QuickIpSwitcher.exe`.
+- `settings.xml` is created next to the application EXE.
 - Temporary save files and recovery copies remain in the same directory.
 - No configuration is stored in `%AppData%`.
 - On first launch, a legacy `%AppData%\QuickIpSwitcher` configuration is migrated automatically when present.

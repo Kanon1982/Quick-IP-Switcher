@@ -16,7 +16,7 @@ if ($TargetFramework -eq "net48") {
         (Join-Path $windowsDirectory "Microsoft.NET\Framework64\v4.0.30319\csc.exe"),
         (Join-Path $windowsDirectory "Microsoft.NET\Framework\v4.0.30319\csc.exe")
     )
-    $outputFile = Join-Path $outputDirectory "QuickIpSwitcher.exe"
+    $outputFile = Join-Path $outputDirectory "QuickIpSwitcher_i86_x64_win10-win11.exe"
     $extraCompilerArguments = @("/define:NET48")
     $description = ".NET Framework 4.8"
 }
@@ -25,7 +25,7 @@ else {
         (Join-Path $windowsDirectory "Microsoft.NET\Framework64\v3.5\csc.exe"),
         (Join-Path $windowsDirectory "Microsoft.NET\Framework\v3.5\csc.exe")
     )
-    $outputFile = Join-Path $outputDirectory "QuickIpSwitcher-net35.exe"
+    $outputFile = Join-Path $outputDirectory "QuickIpSwitcher_i86_x64_win7.exe"
     $extraCompilerArguments = @()
     $description = ".NET Framework 3.5"
 }
