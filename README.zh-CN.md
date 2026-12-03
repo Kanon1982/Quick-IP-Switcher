@@ -1,0 +1,99 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+# Quick IP Switcher
+
+一个面向 Windows 的轻量、绿色便携 IPv4/DNS 配置切换器。界面参考 Free IP Switcher，支持选择网卡、自动或静态 IP、子网掩码、默认网关，以及自动或手动 DNS。
+
+## 下载
+
+请从 [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/releases/latest) 下载最新的绿色便携版压缩包。
+
+## 主要功能
+
+- 选择需要修改的 Windows 网络适配器。
+- 内置英语、简体中文、繁体中文、印地语、西班牙语、标准阿拉伯语、日语、韩语、法语、德语和俄语，默认使用英语。
+- 可通过菜单栏的 `Language / 语言` 即时切换语言，选择会保存在本地配置中。
+- IP 地址支持 DHCP 自动获取，或静态 IP、子网掩码、默认网关。
+- 子网掩码默认留空，只有静态 IP 模式需要填写。
+- DNS 支持自动获取，或手动设置首选和备用 DNS。
+- 默认提供 5 个 SET，点击“添加新配置”可继续添加，最多 30 个。
+- 双击 SET 标签、右键 SET 标签或点击“重命名配置”可以修改配置文件名称。
+- “读取当前”可读取选中网卡当前设置。
+- “应用”在配置有效时不显示额外确认；应用成功时静默完成，只在失败时弹出错误提示。
+- Windows 网络命令输出会自动识别 UTF-8/本地编码，不再显示乱码。
+- 应用后会同时通过 WMI 和 Windows 网络接口 API 回读，避免状态刷新延迟造成误报。
+- 切换为自动 DNS 时不会因受限的注册表视图而跳过操作，会实际通知 Windows 重新读取 DHCP DNS。
+- IP、网关和 DNS 采用四段式输入，小数点由程序自动显示，不需要手动输入。
+- 标题区域使用纯色绘制，并启用合成重绘、双缓冲和完整尺寸刷新，避免拖拽调整窗口时产生竖纹。
+- SET 标签过多时可使用 `>` / `<` 按钮左右翻页。
+- 设置页可选择应用成功后是否显示提示、读取当前设置前是否询问、退出程序前是否询问。
+- 设置页可开启或关闭“开机时自动启动”。
+- 配置文件保存在 EXE 同目录的 `settings.xml`，不会写入 `%AppData%`。
+- 首次运行新版时会自动迁移旧版 `%AppData%\QuickIpSwitcher` 配置，并清理旧配置文件。
+
+## 语言
+
+- English（英语）
+- 简体中文
+- 繁體中文
+- हिन्दी（印地语）
+- Español（西班牙语）
+- العربية（标准阿拉伯语）
+- 日本語（日语）
+- 한국어（韩语）
+- Français（法语）
+- Deutsch（德语）
+- Русский（俄语）
+
+默认语言为英语。所有语言文本均编译进 EXE，不需要额外的语言文件。
+
+## 运行
+
+1. 将完整 ZIP 压缩包解压到一个可写文件夹。
+2. 运行 `QuickIpSwitcher.exe`。
+3. 在 Windows UAC 提示中允许管理员权限。
+4. 选择网络适配器并配置 IP、DNS。
+5. 点击“应用”。
+
+请先把压缩包完整解压后再运行，不要直接在压缩包预览中启动 EXE。
+
+程序需要管理员权限，启动时 Windows 会显示 UAC 确认窗口。写入网络设置使用 Windows 自带的管理 API 和 `netsh`。
+
+## 绿色便携存储
+
+- `settings.xml` 生成在 `QuickIpSwitcher.exe` 同目录。
+- 自动保存临时文件和错误备份也位于 EXE 所在目录。
+- 不向 `%AppData%` 写入新的配置。
+- 首次运行新版时会自动迁移旧版 `%AppData%\QuickIpSwitcher` 配置。
+- 卸载时关闭程序并删除整个程序文件夹即可。
+
+如果启用了“开机时自动启动”，程序会使用当前用户的 Windows 启动项。不再需要时，请先在设置中关闭开机自启，再删除程序文件夹。
+
+## Windows 兼容性
+
+- 程序目标为 **.NET Framework 3.5 / AnyCPU**。
+- Windows 7 原生包含 .NET Framework 3.5，因此无需安装额外的软件包或第三方运行库。
+- Windows 8、Windows 10、Windows 11 需要在“Windows 功能”中启用 `.NET Framework 3.5`。
+- 可运行 `optionalfeatures.exe`，勾选 `.NET Framework 3.5 (包括 .NET 2.0 和 3.0)`。
+- 程序只修改 IPv4 地址、网关和 IPv4 DNS。
+
+## 重新构建
+
+在仓库根目录运行 PowerShell：
+
+```powershell
+.\build.ps1
+```
+
+构建脚本使用 Windows 自带的 .NET Framework 3.5 编译器，不需要 Visual Studio、npm 或其他第三方构建工具。
+
+构建结果生成在 `dist/` 目录。
+
+## 使用注意
+
+- 修改网络设置需要管理员权限。
+- 静态 IP 配置会关闭该网卡的 IPv4 DHCP。
+- 开机自启动使用当前用户的 Windows 启动项；登录时可能显示 UAC 提示。
+- 程序不修改代理、WINS、工作组或其他非 IPv4 网络设置。
+
+[English](README.md) | [简体中文](README.zh-CN.md)

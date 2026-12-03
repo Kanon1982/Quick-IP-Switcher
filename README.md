@@ -1,68 +1,98 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 # Quick IP Switcher
 
-一个面向 Windows 的轻量、绿色便携 IPv4/DNS 配置切换器。界面参考 `Free IP Switcher`，支持选择网卡、自动或静态 IP、子网掩码、默认网关，以及自动或手动 DNS。
+A lightweight, portable IPv4 and DNS profile switcher for Windows. The interface is inspired by Free IP Switcher and supports adapter selection, automatic or static IP addresses, subnet masks, default gateways, and automatic or manual DNS servers.
 
-## 主要功能
+## Download
 
-- 选择需要修改的 Windows 网络适配器。
-- 内置英语、简体中文、繁体中文、印地语、西班牙语、标准阿拉伯语、日语、韩语、法语、德语和俄语，默认使用英语。
-- 可通过菜单栏的 `Language / 语言` 即时切换语言，选择会保存在本地配置中。
-- IP 地址支持 DHCP 自动获取，或静态 IP、子网掩码、默认网关。
-- 子网掩码默认留空，只有静态 IP 模式需要填写。
-- DNS 支持自动获取，或手动设置首选和备用 DNS。
-- 默认提供 5 个 SET，点击“添加新配置”可继续添加，最多 30 个。
-- 双击 SET 标签、右键 SET 标签或点击“重命名配置”可以修改配置文件名称。
-- “读取当前”可读取选中网卡当前设置。
-- “应用”在配置有效时不显示额外确认；应用成功时静默完成，只在失败时弹出错误提示。
-- Windows 网络命令输出会自动识别 UTF-8/本地编码，不再显示乱码；已经是 DHCP 时不会重复设置并误报失败。
-- 应用后会同时通过 WMI 和 Windows 网络接口 API 回读，避免 DNS 已生效但 WMI 尚未刷新时产生误报。
-- 切换为自动 DNS 时不会因受限的注册表视图而跳过操作，会实际执行现代 DNS 重置并通知 Windows 重新读取 DHCP DNS。
-- IP、网关和 DNS 采用四段式输入，小数点由程序自动显示，不需要手动输入。
-- 标题区域使用纯色绘制，并启用合成重绘、双缓冲和完整尺寸刷新，避免拖拽调整窗口时产生竖纹。
-- SET 标签过多时可使用 `>` / `<` 按钮左右翻页。
-- 设置页可选择 Activate 成功后是否显示提示、读取当前设置前是否询问、退出程序前是否询问。
-- 设置页可开启或关闭“开机时自动启动”。
-- 配置文件保存在 EXE 同目录的 `settings.xml`，不会写入 `%AppData%`。
-- 首次运行新版时会自动迁移旧版 `%AppData%\QuickIpSwitcher` 配置，并清理旧配置文件。
+Download the latest portable package from [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/releases/latest).
 
-## 下载
+## Features
 
-请从 [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/releases/latest) 下载最新的绿色便携版压缩包。
+- Select any configurable Windows IPv4 network adapter.
+- Built-in support for English, Simplified Chinese, Traditional Chinese, Hindi, Spanish, Modern Standard Arabic, Japanese, Korean, French, German, and Russian.
+- Switch languages immediately from `Language / 语言`; the selection is saved and restored on the next launch.
+- Configure an IP address automatically through DHCP or manually specify the IP address, subnet mask, and default gateway.
+- Configure DNS automatically or manually specify preferred and alternate DNS servers.
+- Provides five initial SETs and supports adding up to 30 configurable profiles.
+- Rename a SET by clicking Rename, double-clicking its label, or using the right-click menu.
+- Load the selected adapter's current network configuration.
+- Apply valid settings without an extra confirmation prompt. Successful operations complete silently; failures show a readable error.
+- Decode Windows network-command output correctly instead of displaying garbled text.
+- Verify changes through WMI and the Windows network API to avoid false failures caused by delayed status updates.
+- Four-segment IPv4 input fields display the decimal points automatically.
+- Prevent resize artifacts with solid-color rendering, compositing, double buffering, and complete resize redraws.
+- Scroll SET tabs with the `<` and `>` buttons when more profiles are available.
+- Optionally prompt before loading current settings or exiting, and optionally hide successful Apply notifications.
+- Enable or disable automatic startup with Windows.
+- Keep all application data in the same directory as the executable.
 
-## 运行
+## Languages
 
-直接运行：
+- English
+- 简体中文
+- 繁體中文
+- हिन्दी
+- Español
+- العربية
+- 日本語
+- 한국어
+- Français
+- Deutsch
+- Русский
 
-```text
-dist\QuickIpSwitcher.exe
-```
+English is the default language. All translations are compiled into the executable; no external language files are required.
 
-请先把压缩包完整解压到一个可写文件夹后再运行，不要直接在压缩包预览中启动 EXE。
+## Run the application
 
-程序需要管理员权限，启动时 Windows 会显示 UAC 确认窗口。写入网络设置使用 Windows 自带的 `netsh`，不依赖第三方程序。
+1. Extract the complete ZIP package to a writable folder.
+2. Run `QuickIpSwitcher.exe`.
+3. Accept the Windows UAC administrator prompt.
+4. Select the target network adapter and configure IP and DNS settings.
+5. Click Apply.
 
-这是绿色便携版：配置文件、自动保存临时文件和错误备份都位于 EXE 所在目录。卸载时直接删除整个程序文件夹即可。若开启了“开机时自动启动”，程序会使用一个可关闭的当前用户 Windows 启动项，这是开机自启功能所必需的系统入口。
+Do not run the executable directly from ZIP preview; extract it first.
 
-## Windows 兼容性
+The application requires administrator privileges because changing network settings requires elevation. Network changes use Windows' built-in `netsh` and management APIs.
 
-- 程序目标为 **.NET Framework 3.5 / AnyCPU**。
-- Windows 7 原生包含 .NET Framework 3.5，因此无需安装额外的软件包或第三方运行库。
-- Windows 8、Windows 10、Windows 11 只有在“Windows 功能”中启用了 .NET Framework 3.5 后才能运行。可运行 `optionalfeatures.exe`，勾选 `.NET Framework 3.5 (包括 .NET 2.0 和 3.0)`。
-- Windows 7 的生命周期已经结束。新系统上建议在网络设置修改前保留当前配置，或先使用 `Load Current` 保存一份可恢复的预设。
+## Portable data
 
-## 重新构建
+This is a portable application:
 
-在 PowerShell 中运行：
+- `settings.xml` is created next to `QuickIpSwitcher.exe`.
+- Temporary save files and recovery copies remain in the same directory.
+- No configuration is stored in `%AppData%`.
+- On first launch, a legacy `%AppData%\QuickIpSwitcher` configuration is migrated automatically when present.
+- To uninstall, close the application and delete its folder.
+
+If automatic startup is enabled, the application creates a removable entry under the current user's Windows startup registry key. Disable automatic startup before deleting the folder if this entry is no longer needed.
+
+## Windows compatibility
+
+- Target runtime: **.NET Framework 3.5 / AnyCPU**
+- Windows 7 includes .NET Framework 3.5 and requires no third-party runtime.
+- Windows 8, Windows 10, and Windows 11 require the optional **.NET Framework 3.5** Windows feature to be enabled.
+- To enable it, run `optionalfeatures.exe` and select `.NET Framework 3.5 (includes .NET 2.0 and 3.0)`.
+- The application modifies IPv4 addresses, gateways, and IPv4 DNS settings only.
+
+## Build from source
+
+Run PowerShell in the repository root:
 
 ```powershell
 .\build.ps1
 ```
 
-构建脚本使用 Windows 自带的 .NET Framework 3.5 编译器，不需要 Visual Studio、npm 或第三方构建工具。
+The build uses the .NET Framework 3.5 C# compiler included with Windows. Visual Studio, npm, or other third-party build tools are not required.
 
-## 使用注意
+The generated files are placed in `dist/`.
 
-- 修改网络设置需要管理员权限。
-- 静态 IP 配置会关闭该网卡的 IPv4 DHCP。
-- 开机自启动使用当前用户的 Windows 启动项；登录时可能显示 UAC 提示。
-- 程序只修改 IPv4 和 IPv4 DNS，不修改代理、WINS 或工作组。
+## Notes
+
+- Network changes require administrator permissions.
+- Static IP configuration disables IPv4 DHCP for the selected adapter.
+- Automatic startup uses a Windows startup entry and may show a UAC prompt at sign-in.
+- The application does not modify proxy, WINS, workgroup, or other non-IPv4 settings.
+
+[English](README.md) | [简体中文](README.zh-CN.md)
