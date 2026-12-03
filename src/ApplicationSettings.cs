@@ -55,10 +55,12 @@ namespace QuickIpSwitcher
         public ProfileSet(string name)
         {
             Name = name;
+            SelectedAdapterId = string.Empty;
             Profile = new NetworkProfile();
         }
 
         public string Name { get; set; }
+        public string SelectedAdapterId { get; set; }
         public NetworkProfile Profile { get; set; }
     }
 
@@ -201,6 +203,11 @@ namespace QuickIpSwitcher
                         }
 
                         ProfileSet set = new ProfileSet(name);
+                        set.SelectedAdapterId = setElement.GetAttribute("adapterId");
+                        if (string.IsNullOrEmpty(set.SelectedAdapterId))
+                        {
+                            set.SelectedAdapterId = settings.SelectedAdapterId;
+                        }
                         ReadProfile(setElement, set.Profile);
                         if (configVersion < 2 &&
                             set.Profile.UseAutomaticIp &&
@@ -253,7 +260,7 @@ namespace QuickIpSwitcher
             {
                 writer.WriteStartDocument();
                 writer.WriteStartElement("quickIpSwitcher");
-                writer.WriteAttributeString("version", "2");
+                writer.WriteAttributeString("version", "3");
                 writer.WriteAttributeString("selectedAdapterId", settings.SelectedAdapterId ?? string.Empty);
                 writer.WriteAttributeString(
                     "selectedSetIndex",
@@ -285,6 +292,9 @@ namespace QuickIpSwitcher
                     ProfileSet set = settings.Sets[i];
                     writer.WriteStartElement("set");
                     writer.WriteAttributeString("name", set.Name ?? ("SET" + (i + 1)));
+                    writer.WriteAttributeString(
+                        "adapterId",
+                        set.SelectedAdapterId ?? string.Empty);
 
                     writer.WriteStartElement("ip");
                     writer.WriteAttributeString("configure", ToInvariant(set.Profile.ConfigureIp));

@@ -262,8 +262,8 @@ namespace QuickIpSwitcher
             contentLayout.Padding = new Padding(0);
             contentLayout.BackColor = UiTheme.PageBackground;
             contentLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 66F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 43F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 66F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             contentPanel.Controls.Add(contentLayout);
 
@@ -274,7 +274,7 @@ namespace QuickIpSwitcher
             adapterCard.Padding = new Padding(14, 10, 12, 10);
             adapterCard.Margin = new Padding(0, 0, 0, 10);
             adapterCard.Paint += PaintCardBorder;
-            contentLayout.Controls.Add(adapterCard, 0, 0);
+            contentLayout.Controls.Add(adapterCard, 0, 1);
 
             TableLayoutPanel adapterLayout = new TableLayoutPanel();
             adapterLayout.Dock = DockStyle.Fill;
@@ -317,7 +317,7 @@ namespace QuickIpSwitcher
             setHeader.Padding = new Padding(0, 12, 0, 4);
             setHeader.Margin = new Padding(0);
             setHeader.BackColor = UiTheme.PageBackground;
-            contentLayout.Controls.Add(setHeader, 0, 1);
+            contentLayout.Controls.Add(setHeader, 0, 0);
 
             TableLayoutPanel setNavigation = new TableLayoutPanel();
             setNavigation.Dock = DockStyle.Fill;
@@ -584,7 +584,7 @@ namespace QuickIpSwitcher
                 MessageBox.Show(
                     Localization.F(
                         "about_body",
-                        "v1.1.0",
+                        "v1.1.1",
                         SettingsStore.SettingsFilePath),
                     Localization.T("about_title"),
                     MessageBoxButtons.OK,
@@ -911,9 +911,14 @@ namespace QuickIpSwitcher
 
         private void RefreshAdapters(bool announce)
         {
-            string previousId = applicationSettings.SelectedAdapterId;
+            ProfileSet activeSet = applicationSettings.Sets[selectedSetIndex];
+            string previousId = activeSet.SelectedAdapterId;
+            if (string.IsNullOrEmpty(previousId))
+            {
+                previousId = applicationSettings.SelectedAdapterId;
+            }
             AdapterDescriptor selectedAdapter = adapterComboBox.SelectedItem as AdapterDescriptor;
-            if (selectedAdapter != null)
+            if (string.IsNullOrEmpty(previousId) && selectedAdapter != null)
             {
                 previousId = selectedAdapter.Id;
             }
@@ -944,6 +949,7 @@ namespace QuickIpSwitcher
                 {
                     adapterComboBox.SelectedIndex = selectedIndex;
                     applicationSettings.SelectedAdapterId = adapters[selectedIndex].Id;
+                    activeSet.SelectedAdapterId = adapters[selectedIndex].Id;
                 }
             }
             finally
@@ -965,6 +971,68 @@ namespace QuickIpSwitcher
             {
                 SetStatus(Localization.T("status_adapters_refreshed"));
             }
+        }
+
+        private void SelectAdapterForCurrentSet()
+        {
+            if (applicationSettings.Sets.Count == 0 ||
+                adapterComboBox.Items.Count == 0)
+            {
+                return;
+            }
+
+            ProfileSet activeSet = applicationSettings.Sets[selectedSetIndex];
+            string adapterId = activeSet.SelectedAdapterId;
+            if (string.IsNullOrEmpty(adapterId))
+            {
+                adapterId = applicationSettings.SelectedAdapterId;
+            }
+
+            int selectedIndex = -1;
+            if (!string.IsNullOrEmpty(adapterId))
+            {
+                for (int i = 0; i < adapterComboBox.Items.Count; i++)
+                {
+                    AdapterDescriptor adapter =
+                        adapterComboBox.Items[i] as AdapterDescriptor;
+                    if (adapter != null &&
+                        string.Equals(
+                            adapter.Id,
+                            adapterId,
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            if (selectedIndex < 0)
+            {
+                selectedIndex = 0;
+            }
+
+            bool previousLoadingState = loadingControls;
+            loadingControls = true;
+            try
+            {
+                adapterComboBox.SelectedIndex = selectedIndex;
+                AdapterDescriptor selectedAdapter =
+                    adapterComboBox.Items[selectedIndex] as AdapterDescriptor;
+                if (selectedAdapter != null)
+                {
+                    activeSet.SelectedAdapterId = selectedAdapter.Id;
+                    applicationSettings.SelectedAdapterId = selectedAdapter.Id;
+                }
+            }
+            finally
+            {
+                loadingControls = previousLoadingState;
+            }
+
+            bool hasAdapter = adapterComboBox.SelectedItem != null;
+            activateButton.Enabled = hasAdapter;
+            loadCurrentButton.Enabled = hasAdapter;
         }
 
         private void RebuildSetButtons()
@@ -1211,6 +1279,7 @@ namespace QuickIpSwitcher
             try
             {
                 NetworkProfile profile = applicationSettings.Sets[selectedSetIndex].Profile;
+                SelectAdapterForCurrentSet();
                 configureIpCheckBox.Checked = profile.ConfigureIp;
                 automaticIpRadioButton.Checked = profile.UseAutomaticIp;
                 staticIpRadioButton.Checked = !profile.UseAutomaticIp;
@@ -1256,6 +1325,7 @@ namespace QuickIpSwitcher
             AdapterDescriptor adapter = adapterComboBox.SelectedItem as AdapterDescriptor;
             if (adapter != null)
             {
+                applicationSettings.Sets[selectedSetIndex].SelectedAdapterId = adapter.Id;
                 applicationSettings.SelectedAdapterId = adapter.Id;
             }
         }
@@ -1328,6 +1398,7 @@ namespace QuickIpSwitcher
             loadCurrentButton.Enabled = hasAdapter;
             if (hasAdapter)
             {
+                applicationSettings.Sets[selectedSetIndex].SelectedAdapterId = adapter.Id;
                 applicationSettings.SelectedAdapterId = adapter.Id;
                 SaveApplicationSettings(false);
                 SetStatus(Localization.F(
@@ -1352,6 +1423,8 @@ namespace QuickIpSwitcher
             string name = FindNextSetName();
             ProfileSet newSet = new ProfileSet(name);
             newSet.Profile = applicationSettings.Sets[selectedSetIndex].Profile.Clone();
+            newSet.SelectedAdapterId =
+                applicationSettings.Sets[selectedSetIndex].SelectedAdapterId;
             applicationSettings.Sets.Add(newSet);
             selectedSetIndex = applicationSettings.Sets.Count - 1;
             applicationSettings.SelectedSetIndex = selectedSetIndex;

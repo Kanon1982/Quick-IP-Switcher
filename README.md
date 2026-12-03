@@ -4,7 +4,7 @@
 
 A lightweight, portable IPv4 and DNS profile switcher for Windows. The interface is inspired by Free IP Switcher and supports adapter selection, automatic or static IP addresses, subnet masks, default gateways, and automatic or manual DNS servers.
 
-**Latest release: v1.1.0**
+**Current version: v1.1.1**
 
 ## Download and choose the correct build
 
@@ -31,10 +31,11 @@ The v1.1.0 ZIP packages also include both the English and Chinese README files.
 | v1.0.0 | .NET Framework 3.5 | Initial GitHub release with 11 languages, portable settings, 30 SET profiles, tray-free window handling, and automatic/static IP/DNS switching |
 | v1.0.1 | .NET Framework 3.5 | Added minimize-to-notification-area, configurable close-button behavior, optional administrator-privilege startup, tray menu, and translations for all new controls |
 | v1.1.0 | .NET Framework 4.8 by default | Added a Win10/11-focused .NET Framework 4.8 build and retained a separate .NET Framework 3.5 build for Windows 7; no functionality was removed |
+| v1.1.1 | .NET Framework 4.8 by default | Stores a separate network adapter in every SET; switching SETs switches the selected adapter and old global adapter settings migrate automatically |
 
 ## Features
 
-- Select any configurable Windows IPv4 network adapter.
+- Each SET stores its own Windows network adapter, so different profiles can target Ethernet, Wi-Fi, or other adapters independently.
 - Minimize the window to the Windows notification area without closing the application.
 - Choose whether the window close button minimizes to the notification area or exits the application.
 - Built-in support for English, Simplified Chinese, Traditional Chinese, Hindi, Spanish, Modern Standard Arabic, Japanese, Korean, French, German, and Russian.
@@ -76,7 +77,7 @@ English is the default language. All translations are compiled into the executab
 2. Run `QuickIpSwitcher.exe`.
 3. Accept the Windows UAC administrator prompt.
 4. Select the target network adapter and configure IP and DNS settings.
-5. Click Apply.
+5. Click Apply. The selected adapter is saved with that SET.
 
 Do not run the executable directly from ZIP preview; extract it first.
 
