@@ -73,10 +73,11 @@
 
 ## Windows 兼容性
 
-- 程序目标为 **.NET Framework 3.5 / AnyCPU**。
-- Windows 7 原生包含 .NET Framework 3.5，因此无需安装额外的软件包或第三方运行库。
-- Windows 8、Windows 10、Windows 11 需要在“Windows 功能”中启用 `.NET Framework 3.5`。
-- 可运行 `optionalfeatures.exe`，勾选 `.NET Framework 3.5 (包括 .NET 2.0 和 3.0)`。
+- 默认程序目标为 **.NET Framework 4.8 / AnyCPU**。
+- Windows 10 22H2 自带 .NET Framework 4.8。
+- Windows 11 自带 .NET Framework 4.8 或 4.8.1，可直接运行默认版本。
+- Windows 7 使用默认版本时需要安装 .NET Framework 4.8。
+- 源码仍保留 .NET Framework 3.5 兼容构建，可通过 `.\build-win7.ps1` 生成。
 - 程序只修改 IPv4 地址、网关和 IPv4 DNS。
 
 ## 重新构建
@@ -87,9 +88,15 @@
 .\build.ps1
 ```
 
-构建脚本使用 Windows 自带的 .NET Framework 3.5 编译器，不需要 Visual Studio、npm 或其他第三方构建工具。
+默认构建目标为 .NET Framework 4.8，使用 Windows 自带的 C# 编译器，不需要 Visual Studio、npm 或其他第三方构建工具。
 
 构建结果生成在 `dist/` 目录。
+
+如需生成 Windows 7 兼容的 .NET Framework 3.5 版本：
+
+```powershell
+.\build-win7.ps1
+```
 
 ## 使用注意
 

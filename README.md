@@ -72,10 +72,11 @@ If automatic startup is enabled, the application creates a removable entry under
 
 ## Windows compatibility
 
-- Target runtime: **.NET Framework 3.5 / AnyCPU**
-- Windows 7 includes .NET Framework 3.5 and requires no third-party runtime.
-- Windows 8, Windows 10, and Windows 11 require the optional **.NET Framework 3.5** Windows feature to be enabled.
-- To enable it, run `optionalfeatures.exe` and select `.NET Framework 3.5 (includes .NET 2.0 and 3.0)`.
+- Default runtime target: **.NET Framework 4.8 / AnyCPU**
+- Windows 10 22H2 includes .NET Framework 4.8.
+- Windows 11 includes .NET Framework 4.8 or 4.8.1 and can run the default build directly.
+- Windows 7 requires .NET Framework 4.8 to be installed for the default build.
+- A legacy .NET Framework 3.5 build remains available for Windows 7 using `.\build-win7.ps1`.
 - The application modifies IPv4 addresses, gateways, and IPv4 DNS settings only.
 
 ## Build from source
@@ -86,9 +87,15 @@ Run PowerShell in the repository root:
 .\build.ps1
 ```
 
-The build uses the .NET Framework 3.5 C# compiler included with Windows. Visual Studio, npm, or other third-party build tools are not required.
+The default build targets .NET Framework 4.8 and uses the C# compiler included with Windows. Visual Studio, npm, or other third-party build tools are not required.
 
 The generated files are placed in `dist/`.
+
+To build the legacy Windows 7-compatible .NET Framework 3.5 version:
+
+```powershell
+.\build-win7.ps1
+```
 
 ## Notes
 

@@ -1,6 +1,7 @@
 # Local user data
 settings.xml
 settings.xml.*
+.startup-task.xml
 portable-test/
 
 # Build output
@@ -18,4 +19,5 @@ Desktop.ini
 
 # Temporary diagnostics
 *.log
+*.tmp
 tools/*.exe

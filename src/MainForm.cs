@@ -584,7 +584,7 @@ namespace QuickIpSwitcher
                 MessageBox.Show(
                     Localization.F(
                         "about_body",
-                        "v1.0.1",
+                        "v1.1.0",
                         SettingsStore.SettingsFilePath),
                     Localization.T("about_title"),
                     MessageBoxButtons.OK,
