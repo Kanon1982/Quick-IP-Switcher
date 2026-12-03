@@ -4,9 +4,33 @@
 
 A lightweight, portable IPv4 and DNS profile switcher for Windows. The interface is inspired by Free IP Switcher and supports adapter selection, automatic or static IP addresses, subnet masks, default gateways, and automatic or manual DNS servers.
 
-## Download
+**Latest release: v1.1.0**
 
-Download the latest portable package from [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/releases/latest).
+## Download and choose the correct build
+
+Download from [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/releases/latest).
+
+| Operating system | Recommended file | Runtime |
+| --- | --- | --- |
+| Windows 10 22H2 / Windows 11 | `QuickIpSwitcher.exe` or the `net48` ZIP | .NET Framework 4.8 |
+| Windows 7 | `QuickIpSwitcher-net35.exe` or the `net35` ZIP | .NET Framework 3.5, included with Windows 7 |
+
+The v1.1.0 ZIP packages also include both the English and Chinese README files.
+
+## What's new in v1.1.0
+
+- The default application target is now **.NET Framework 4.8**, matching the runtime included with Windows 10 22H2 and Windows 11.
+- A separate **.NET Framework 3.5** compatibility build remains available for Windows 7.
+- Default and legacy builds come from the same source and share the same application version.
+- Existing 11-language support, tray behavior, startup options, and network verification fixes are retained.
+
+## Version differences
+
+| Version | Runtime | Main differences |
+| --- | --- | --- |
+| v1.0.0 | .NET Framework 3.5 | Initial GitHub release with 11 languages, portable settings, 30 SET profiles, tray-free window handling, and automatic/static IP/DNS switching |
+| v1.0.1 | .NET Framework 3.5 | Added minimize-to-notification-area, configurable close-button behavior, optional administrator-privilege startup, tray menu, and translations for all new controls |
+| v1.1.0 | .NET Framework 4.8 by default | Added a Win10/11-focused .NET Framework 4.8 build and retained a separate .NET Framework 3.5 build for Windows 7; no functionality was removed |
 
 ## Features
 

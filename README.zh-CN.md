@@ -4,9 +4,33 @@
 
 一个面向 Windows 的轻量、绿色便携 IPv4/DNS 配置切换器。界面参考 Free IP Switcher，支持选择网卡、自动或静态 IP、子网掩码、默认网关，以及自动或手动 DNS。
 
-## 下载
+**最新版本：v1.1.0**
 
-请从 [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/releases/latest) 下载最新的绿色便携版压缩包。
+## 下载与版本选择
+
+请从 [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/releases/latest) 下载。
+
+| 操作系统 | 推荐文件 | 运行环境 |
+| --- | --- | --- |
+| Windows 10 22H2 / Windows 11 | `QuickIpSwitcher.exe` 或 `net48` 压缩包 | .NET Framework 4.8 |
+| Windows 7 | `QuickIpSwitcher-net35.exe` 或 `net35` 压缩包 | Windows 7 自带的 .NET Framework 3.5 |
+
+v1.1.0 的两个压缩包均包含英文和中文 README。
+
+## v1.1.0 新变化
+
+- 默认程序目标升级为 **.NET Framework 4.8**，与 Windows 10 22H2 和 Windows 11 默认包含的运行时匹配。
+- 单独保留 **.NET Framework 3.5** 兼容构建，供 Windows 7 用户使用。
+- 默认版和兼容版使用同一份源码，并保持相同的应用版本号。
+- 继续保留 11 种语言、最小化到托盘、关闭行为、开机自启和网络状态校验修复。
+
+## 版本区别
+
+| 版本 | 运行环境 | 主要区别 |
+| --- | --- | --- |
+| v1.0.0 | .NET Framework 3.5 | 首个 GitHub 发布版本，包含 11 种语言、绿色配置、最多 30 个 SET，以及自动/静态 IP 和 DNS 切换 |
+| v1.0.1 | .NET Framework 3.5 | 新增最小化到通知区域、可配置的关闭按钮行为、管理员权限开机自启、托盘菜单，并补齐新增功能的全部翻译 |
+| v1.1.0 | 默认 .NET Framework 4.8 | 新增面向 Windows 10/11 的 .NET 4.8 默认版本，同时保留面向 Windows 7 的 .NET 3.5 兼容版本，原有功能未删除 |
 
 ## 主要功能
 
