@@ -1,0 +1,21 @@
+# Local user data
+settings.xml
+settings.xml.*
+portable-test/
+
+# Build output
+dist/
+bin/
+obj/
+
+# IDE and operating-system files
+.vs/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary diagnostics
+*.log
+tools/*.exe
