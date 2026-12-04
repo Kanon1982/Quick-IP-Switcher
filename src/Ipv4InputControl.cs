@@ -13,12 +13,12 @@ namespace QuickIpSwitcher
 
         public Ipv4InputControl()
         {
-            Height = 27;
+            Height = 24;
             BorderStyle = BorderStyle.FixedSingle;
             BackColor = Color.White;
             Padding = new Padding(2, 1, 2, 1);
             Margin = new Padding(0, 3, 20, 3);
-            Font = new Font("Consolas", 10F, FontStyle.Regular);
+            Font = new Font("Consolas", 9F, FontStyle.Regular);
 
             TableLayoutPanel layout = new TableLayoutPanel();
             layout.Dock = DockStyle.Fill;
@@ -39,7 +39,7 @@ namespace QuickIpSwitcher
                 textBox.BorderStyle = BorderStyle.None;
                 textBox.BackColor = Color.White;
                 textBox.ForeColor = Color.FromArgb(47, 60, 78);
-                textBox.Font = new Font("Consolas", 10F, FontStyle.Regular);
+                textBox.Font = new Font("Consolas", 9F, FontStyle.Regular);
                 textBox.TextAlign = HorizontalAlignment.Center;
                 textBox.MaxLength = 3;
                 textBox.Margin = new Padding(0, 4, 0, 0);
@@ -137,7 +137,7 @@ namespace QuickIpSwitcher
 
         private void PaintDots(object sender, PaintEventArgs e)
         {
-            using (Font dotFont = new Font("Consolas", 10F, FontStyle.Bold))
+            using (Font dotFont = new Font("Consolas", 9F, FontStyle.Bold))
             using (SolidBrush dotBrush = new SolidBrush(Color.FromArgb(82, 96, 114)))
             {
                 for (int i = 0; i < octetTextBoxes.Length - 1; i++)

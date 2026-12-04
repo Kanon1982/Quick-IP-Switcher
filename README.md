@@ -4,7 +4,7 @@
 
 A lightweight, portable IPv4 and DNS profile switcher for Windows. The interface is inspired by Free IP Switcher and supports adapter selection, automatic or static IP addresses, subnet masks, default gateways, and automatic or manual DNS servers.
 
-**Current version: v1.1.1**
+**Current version: v1.1.2**
 
 ## Download and choose the correct build
 
@@ -17,12 +17,13 @@ Download from [GitHub Releases](https://github.com/Kanon1982/Quick-IP-Switcher/r
 
 Each download is a standalone portable EXE. ZIP packages are no longer published.
 
-## What's new in v1.1.0
+## What's new in v1.1.2
 
-- The default application target is now **.NET Framework 4.8**, matching the runtime included with Windows 10 22H2 and Windows 11.
-- A separate **.NET Framework 3.5** compatibility build remains available for Windows 7.
-- Default and legacy builds come from the same source and share the same application version.
-- Existing 11-language support, tray behavior, startup options, and network verification fixes are retained.
+- Proxy configuration now uses two mutually exclusive radio options: use the specified proxy server or do not use a proxy server.
+- Proxy address and port fields are enabled only when the manual proxy option is selected.
+- Improved percentage-based layout behavior across 4K and 2K monitors with different display scaling.
+- The notification-area icon remains visible while the main window is open or minimized.
+- Field labels are clearer, including appended colons and consistent single-line input borders.
 
 ## Version differences
 
@@ -31,7 +32,8 @@ Each download is a standalone portable EXE. ZIP packages are no longer published
 | v1.0.0 | .NET Framework 3.5 | Initial GitHub release with 11 languages, portable settings, 30 SET profiles, tray-free window handling, and automatic/static IP/DNS switching |
 | v1.0.1 | .NET Framework 3.5 | Added minimize-to-notification-area, configurable close-button behavior, optional administrator-privilege startup, tray menu, and translations for all new controls |
 | v1.1.0 | .NET Framework 4.8 by default | Added a Win10/11-focused .NET Framework 4.8 build and retained a separate .NET Framework 3.5 build for Windows 7; no functionality was removed |
-| v1.1.1 | .NET Framework 4.8 by default | Stores a separate network adapter in every SET; switching SETs switches the selected adapter and old global adapter settings migrate automatically |
+| v1.1.1 | .NET Framework 4.8 by default | Stores a separate network adapter and proxy configuration in every SET; switching SETs switches the selected adapter, while applying a SET updates the current user's LAN proxy |
+| v1.1.2 | .NET Framework 4.8 by default | Added explicit proxy/no-proxy radio options, improved mixed-DPI and multi-monitor layout behavior, kept the tray icon visible at all times, and refined field labels and proxy inputs |
 
 ## Features
 
@@ -42,6 +44,7 @@ Each download is a standalone portable EXE. ZIP packages are no longer published
 - Switch languages immediately from `Language / 语言`; the selection is saved and restored on the next launch.
 - Configure an IP address automatically through DHCP or manually specify the IP address, subnet mask, and default gateway.
 - Configure DNS automatically or manually specify preferred and alternate DNS servers.
+- Configure a proxy server independently for each SET, including address, port, and enabled state.
 - Provides five initial SETs and supports adding up to 30 configurable profiles.
 - Rename a SET by clicking Rename, double-clicking its label, or using the right-click menu.
 - Load the selected adapter's current network configuration.
@@ -50,7 +53,7 @@ Each download is a standalone portable EXE. ZIP packages are no longer published
 - Verify changes through WMI and the Windows network API to avoid false failures caused by delayed status updates.
 - Four-segment IPv4 input fields display the decimal points automatically.
 - Prevent resize artifacts with solid-color rendering, compositing, double buffering, and complete resize redraws.
-- Scroll SET tabs with the `<` and `>` buttons when more profiles are available.
+- Use the `<` and `>` buttons to select the previous or next SET; the tab strip scrolls automatically when needed.
 - Optionally prompt before loading current settings or exiting, and optionally hide successful Apply notifications.
 - Enable or disable automatic startup with Windows, including an optional elevated startup mode that uses Windows Task Scheduler.
 - Keep all application data in the same directory as the executable.
@@ -125,6 +128,7 @@ To build the legacy Windows 7-compatible .NET Framework 3.5 version:
 - Network changes require administrator permissions.
 - Static IP configuration disables IPv4 DHCP for the selected adapter.
 - Automatic startup uses a Windows startup entry and may show a UAC prompt at sign-in.
-- The application does not modify proxy, WINS, workgroup, or other non-IPv4 settings.
+- Windows LAN proxy settings apply to the current Windows user rather than to one network adapter.
+- The application does not modify WINS, workgroup, or other non-IPv4 settings.
 
 [English](README.md) | [简体中文](README.zh-CN.md)

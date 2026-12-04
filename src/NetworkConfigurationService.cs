@@ -49,6 +49,10 @@ namespace QuickIpSwitcher
         public bool UseAutomaticDns { get; set; }
         public string PreferredDns { get; set; }
         public string AlternateDns { get; set; }
+        public bool ConfigureProxy { get; set; }
+        public bool UseProxy { get; set; }
+        public string ProxyAddress { get; set; }
+        public string ProxyPort { get; set; }
     }
 
     internal sealed class ApplyResult

@@ -48,6 +48,7 @@ $sources = @(
     (Join-Path $root "src\ApplicationSettings.cs"),
     (Join-Path $root "src\StartupManager.cs"),
     (Join-Path $root "src\NetworkConfigurationService.cs"),
+    (Join-Path $root "src\ProxyConfigurationService.cs"),
     (Join-Path $root "src\UiTheme.cs"),
     (Join-Path $root "src\Ipv4InputControl.cs"),
     (Join-Path $root "src\Localization.cs"),

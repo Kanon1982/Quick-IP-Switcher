@@ -21,6 +21,11 @@ namespace QuickIpSwitcher
             UseAutomaticDns = true;
             PreferredDns = string.Empty;
             AlternateDns = string.Empty;
+
+            ConfigureProxy = true;
+            UseProxy = false;
+            ProxyAddress = string.Empty;
+            ProxyPort = string.Empty;
         }
 
         public bool ConfigureIp { get; set; }
@@ -33,6 +38,10 @@ namespace QuickIpSwitcher
         public bool UseAutomaticDns { get; set; }
         public string PreferredDns { get; set; }
         public string AlternateDns { get; set; }
+        public bool ConfigureProxy { get; set; }
+        public bool UseProxy { get; set; }
+        public string ProxyAddress { get; set; }
+        public string ProxyPort { get; set; }
 
         public NetworkProfile Clone()
         {
@@ -46,6 +55,10 @@ namespace QuickIpSwitcher
             copy.UseAutomaticDns = UseAutomaticDns;
             copy.PreferredDns = PreferredDns;
             copy.AlternateDns = AlternateDns;
+            copy.ConfigureProxy = ConfigureProxy;
+            copy.UseProxy = UseProxy;
+            copy.ProxyAddress = ProxyAddress;
+            copy.ProxyPort = ProxyPort;
             return copy;
         }
     }
@@ -260,7 +273,7 @@ namespace QuickIpSwitcher
             {
                 writer.WriteStartDocument();
                 writer.WriteStartElement("quickIpSwitcher");
-                writer.WriteAttributeString("version", "3");
+                writer.WriteAttributeString("version", "4");
                 writer.WriteAttributeString("selectedAdapterId", settings.SelectedAdapterId ?? string.Empty);
                 writer.WriteAttributeString(
                     "selectedSetIndex",
@@ -309,6 +322,13 @@ namespace QuickIpSwitcher
                     writer.WriteAttributeString("mode", set.Profile.UseAutomaticDns ? "dhcp" : "static");
                     writer.WriteElementString("preferred", set.Profile.PreferredDns ?? string.Empty);
                     writer.WriteElementString("alternate", set.Profile.AlternateDns ?? string.Empty);
+                    writer.WriteEndElement();
+
+                    writer.WriteStartElement("proxy");
+                    writer.WriteAttributeString("configure", ToInvariant(set.Profile.ConfigureProxy));
+                    writer.WriteAttributeString("enabled", ToInvariant(set.Profile.UseProxy));
+                    writer.WriteElementString("address", set.Profile.ProxyAddress ?? string.Empty);
+                    writer.WriteElementString("port", set.Profile.ProxyPort ?? string.Empty);
                     writer.WriteEndElement();
 
                     writer.WriteEndElement();
@@ -361,6 +381,19 @@ namespace QuickIpSwitcher
                     StringComparison.OrdinalIgnoreCase);
                 profile.PreferredDns = ReadElement(dnsElement, "preferred");
                 profile.AlternateDns = ReadElement(dnsElement, "alternate");
+            }
+
+            XmlElement proxyElement = setElement.SelectSingleNode("proxy") as XmlElement;
+            if (proxyElement != null)
+            {
+                profile.ConfigureProxy = ReadBoolean(
+                    proxyElement.GetAttribute("configure"),
+                    false);
+                profile.UseProxy = ReadBoolean(
+                    proxyElement.GetAttribute("enabled"),
+                    false);
+                profile.ProxyAddress = ReadElement(proxyElement, "address");
+                profile.ProxyPort = ReadElement(proxyElement, "port");
             }
         }
 

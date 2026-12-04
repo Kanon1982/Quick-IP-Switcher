@@ -32,6 +32,11 @@ namespace QuickIpSwitcher
         private readonly Ipv4InputControl preferredDnsTextBox;
         private readonly Ipv4InputControl alternateDnsTextBox;
 
+        private readonly RadioButton noProxyRadioButton;
+        private readonly RadioButton manualProxyRadioButton;
+        private readonly TextBox proxyAddressTextBox;
+        private readonly TextBox proxyPortTextBox;
+
         private readonly Button activateButton;
         private readonly Button addSetButton;
         private readonly Button deleteSetButton;
@@ -51,8 +56,13 @@ namespace QuickIpSwitcher
         private bool closingAfterSave;
         private bool hidingToTray;
         private bool explicitExitRequested;
+        private bool enforcingWindowMinimum;
+        private string currentMonitorKey;
+        private Timer monitorLayoutTimer;
 
         private const int WsExComposited = 0x02000000;
+        private const int WmDpiChanged = 0x02E0;
+        private static readonly Size MinimumReadableClientSize = new Size(900, 620);
 
         public MainForm(bool startMinimized)
         {
@@ -65,11 +75,12 @@ namespace QuickIpSwitcher
 
             Text = Localization.T("main_window_title");
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(970, 684);
-            MinimumSize = new Size(900, 650);
             BackColor = UiTheme.PageBackground;
             Font = UiTheme.BodyFont;
+            AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
+            ClientSize = new Size(900, 620);
+            MinimumSize = new Size(840, 600);
             KeyPreview = true;
             ResizeRedraw = true;
             DoubleBuffered = true;
@@ -108,7 +119,7 @@ namespace QuickIpSwitcher
                 }
             };
             trayIcon.DoubleClick += delegate { ShowFromTray(); };
-            trayIcon.Visible = false;
+            trayIcon.Visible = true;
 
             TableLayoutPanel rootLayout = new TableLayoutPanel();
             rootLayout.Dock = DockStyle.Fill;
@@ -118,9 +129,9 @@ namespace QuickIpSwitcher
             rootLayout.Padding = new Padding(0);
             rootLayout.BackColor = UiTheme.PageBackground;
             rootLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 108F));
-            rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+            rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 17F));
+            rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 79F));
+            rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 4F));
             Controls.Add(rootLayout);
 
             MenuStrip menuStrip = BuildMenu();
@@ -141,8 +152,8 @@ namespace QuickIpSwitcher
             chromeLayout.Padding = new Padding(0);
             chromeLayout.BackColor = UiTheme.HeaderDark;
             chromeLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            chromeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
-            chromeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 82F));
+            chromeLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            chromeLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             topChrome.Controls.Add(chromeLayout);
 
             menuStrip.Dock = DockStyle.Fill;
@@ -179,14 +190,14 @@ namespace QuickIpSwitcher
             bodyLayout.Margin = new Padding(0);
             bodyLayout.Padding = new Padding(0);
             bodyLayout.BackColor = UiTheme.PageBackground;
-            bodyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            bodyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 158F));
+            bodyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 85F));
+            bodyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 15F));
             bodyLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             rootLayout.Controls.Add(bodyLayout, 0, 1);
 
             Panel actionsPanel = new Panel();
             actionsPanel.Dock = DockStyle.Fill;
-            actionsPanel.Padding = new Padding(12, 12, 14, 12);
+            actionsPanel.Padding = new Padding(8, 10, 8, 10);
             actionsPanel.BackColor = UiTheme.PageBackground;
             actionsPanel.Margin = new Padding(0);
             bodyLayout.Controls.Add(actionsPanel, 1, 0);
@@ -195,7 +206,7 @@ namespace QuickIpSwitcher
             actionButtons.Dock = DockStyle.Fill;
             actionButtons.FlowDirection = FlowDirection.TopDown;
             actionButtons.WrapContents = false;
-            actionButtons.AutoScroll = true;
+            actionButtons.AutoScroll = false;
             actionButtons.BackColor = UiTheme.PageBackground;
             actionsPanel.Controls.Add(actionButtons);
 
@@ -204,21 +215,21 @@ namespace QuickIpSwitcher
             setsTitle.Font = new Font(UiTheme.BodyFont.FontFamily, 10F, FontStyle.Bold);
             setsTitle.ForeColor = Color.FromArgb(47, 61, 79);
             setsTitle.AutoSize = false;
-            setsTitle.Size = new Size(126, 25);
-            setsTitle.Margin = new Padding(0, 2, 0, 1);
+            setsTitle.Size = new Size(120, 22);
+            setsTitle.Margin = new Padding(0, 1, 0, 1);
             actionButtons.Controls.Add(setsTitle);
 
             setCountLabel = new Label();
             setCountLabel.Text = "5 / 30 SETS";
             setCountLabel.ForeColor = Color.FromArgb(111, 123, 140);
             setCountLabel.AutoSize = false;
-            setCountLabel.Size = new Size(126, 24);
-            setCountLabel.Margin = new Padding(0, 0, 0, 12);
+            setCountLabel.Size = new Size(120, 20);
+            setCountLabel.Margin = new Padding(0, 0, 0, 8);
             actionButtons.Controls.Add(setCountLabel);
 
             activateButton = AddActionButton(actionButtons, "应用", true);
             Localization.Bind(activateButton, "button_apply");
-            activateButton.Height = 44;
+            activateButton.Height = 40;
             activateButton.Click += ActivateClicked;
 
             addSetButton = AddActionButton(actionButtons, "添加新配置", false);
@@ -246,10 +257,15 @@ namespace QuickIpSwitcher
             Button exitButton = AddActionButton(actionButtons, "退出", false);
             Localization.Bind(exitButton, "button_exit");
             exitButton.Click += delegate { RequestExit(); };
+            actionButtons.ClientSizeChanged += delegate
+            {
+                ResizeActionButtons(actionButtons);
+            };
+            ResizeActionButtons(actionButtons);
 
             Panel contentPanel = new Panel();
             contentPanel.Dock = DockStyle.Fill;
-            contentPanel.Padding = new Padding(16, 12, 0, 12);
+            contentPanel.Padding = new Padding(8, 8, 0, 8);
             contentPanel.BackColor = UiTheme.PageBackground;
             contentPanel.Margin = new Padding(0);
             bodyLayout.Controls.Add(contentPanel, 0, 0);
@@ -262,16 +278,16 @@ namespace QuickIpSwitcher
             contentLayout.Padding = new Padding(0);
             contentLayout.BackColor = UiTheme.PageBackground;
             contentLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 43F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 66F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 8F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 13F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 79F));
             contentPanel.Controls.Add(contentLayout);
 
             Panel adapterCard = new Panel();
             adapterCard.Dock = DockStyle.Top;
             adapterCard.Height = 58;
             adapterCard.BackColor = Color.White;
-            adapterCard.Padding = new Padding(14, 10, 12, 10);
+            adapterCard.Padding = new Padding(12, 8, 10, 8);
             adapterCard.Margin = new Padding(0, 0, 0, 10);
             adapterCard.Paint += PaintCardBorder;
             contentLayout.Controls.Add(adapterCard, 0, 1);
@@ -280,15 +296,15 @@ namespace QuickIpSwitcher
             adapterLayout.Dock = DockStyle.Fill;
             adapterLayout.ColumnCount = 3;
             adapterLayout.RowCount = 1;
-            adapterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 118F));
-            adapterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            adapterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 92F));
+            adapterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 21F));
+            adapterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62F));
+            adapterLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 17F));
             adapterLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             adapterCard.Controls.Add(adapterLayout);
 
             Label adapterLabel = new Label();
             Localization.Bind(adapterLabel, "network_adapter");
-            adapterLabel.Font = new Font(UiTheme.BodyFont.FontFamily, 9F, FontStyle.Bold);
+            adapterLabel.Font = new Font(UiTheme.BodyFont.FontFamily, 8.5F, FontStyle.Bold);
             adapterLabel.ForeColor = Color.FromArgb(48, 61, 78);
             adapterLabel.Dock = DockStyle.Fill;
             adapterLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -313,8 +329,8 @@ namespace QuickIpSwitcher
 
             Panel setHeader = new Panel();
             setHeader.Dock = DockStyle.Top;
-            setHeader.Height = 43;
-            setHeader.Padding = new Padding(0, 12, 0, 4);
+            setHeader.Height = 40;
+            setHeader.Padding = new Padding(0, 10, 0, 4);
             setHeader.Margin = new Padding(0);
             setHeader.BackColor = UiTheme.PageBackground;
             contentLayout.Controls.Add(setHeader, 0, 0);
@@ -325,9 +341,9 @@ namespace QuickIpSwitcher
             setNavigation.RowCount = 1;
             setNavigation.Margin = new Padding(0);
             setNavigation.Padding = new Padding(0);
-            setNavigation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            setNavigation.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 29F));
-            setNavigation.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 29F));
+            setNavigation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 92F));
+            setNavigation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 4F));
+            setNavigation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 4F));
             setNavigation.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             setHeader.Controls.Add(setNavigation);
 
@@ -340,7 +356,7 @@ namespace QuickIpSwitcher
             previousSetsButton = CreateSetNavigationButton("<");
             previousSetsButton.Click += delegate
             {
-                ScrollSetButtons(-1);
+                SelectSet(selectedSetIndex - 1);
             };
             previousSetsButton.Margin = new Padding(2, 0, 1, 0);
             setNavigation.Controls.Add(previousSetsButton, 1, 0);
@@ -348,7 +364,7 @@ namespace QuickIpSwitcher
             nextSetsButton = CreateSetNavigationButton(">");
             nextSetsButton.Click += delegate
             {
-                ScrollSetButtons(1);
+                SelectSet(selectedSetIndex + 1);
             };
             nextSetsButton.Margin = new Padding(1, 0, 0, 0);
             setNavigation.Controls.Add(nextSetsButton, 2, 0);
@@ -361,7 +377,7 @@ namespace QuickIpSwitcher
             Panel editorCard = new Panel();
             editorCard.Dock = DockStyle.Fill;
             editorCard.BackColor = Color.White;
-            editorCard.Padding = new Padding(16, 14, 16, 14);
+            editorCard.Padding = new Padding(8, 10, 8, 10);
             editorCard.Margin = new Padding(0);
             editorCard.Paint += PaintCardBorder;
             contentLayout.Controls.Add(editorCard, 0, 2);
@@ -369,23 +385,28 @@ namespace QuickIpSwitcher
             TableLayoutPanel editorLayout = new TableLayoutPanel();
             editorLayout.Dock = DockStyle.Fill;
             editorLayout.ColumnCount = 2;
-            editorLayout.RowCount = 2;
+            editorLayout.RowCount = 3;
             editorLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             editorLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            editorLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 92F));
+            editorLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 58F));
+            editorLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 34F));
             editorLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 8F));
             editorLayout.BackColor = Color.White;
             editorCard.Controls.Add(editorLayout);
 
             GroupBox ipGroup = CreateGroupBox("ipv4_group");
-            ipGroup.Margin = new Padding(0, 0, 8, 0);
+            ipGroup.Margin = new Padding(0, 0, 4, 0);
             editorLayout.Controls.Add(ipGroup, 0, 0);
+            editorLayout.SetRowSpan(ipGroup, 2);
 
             TableLayoutPanel ipLayout = CreateEditorTable(7);
             ipGroup.Controls.Add(ipLayout);
 
             configureIpCheckBox = CreateCheckBox("configure_ip");
-            configureIpCheckBox.Font = new Font(UiTheme.BodyFont.FontFamily, 10F, FontStyle.Bold);
+            configureIpCheckBox.Font = new Font(
+                UiTheme.BodyFont.FontFamily,
+                8.5F,
+                FontStyle.Regular);
             ipLayout.Controls.Add(configureIpCheckBox, 0, 0);
             ipLayout.SetColumnSpan(configureIpCheckBox, 2);
 
@@ -412,14 +433,17 @@ namespace QuickIpSwitcher
             ipLayout.Controls.Add(ipHint, 1, 6);
 
             GroupBox dnsGroup = CreateGroupBox("dns_group");
-            dnsGroup.Margin = new Padding(8, 0, 0, 0);
+            dnsGroup.Margin = new Padding(4, 0, 0, 7);
             editorLayout.Controls.Add(dnsGroup, 1, 0);
 
             TableLayoutPanel dnsLayout = CreateEditorTable(7);
             dnsGroup.Controls.Add(dnsLayout);
 
             configureDnsCheckBox = CreateCheckBox("configure_dns");
-            configureDnsCheckBox.Font = new Font(UiTheme.BodyFont.FontFamily, 10F, FontStyle.Bold);
+            configureDnsCheckBox.Font = new Font(
+                UiTheme.BodyFont.FontFamily,
+                8.5F,
+                FontStyle.Regular);
             dnsLayout.Controls.Add(configureDnsCheckBox, 0, 0);
             dnsLayout.SetColumnSpan(configureDnsCheckBox, 2);
 
@@ -439,8 +463,74 @@ namespace QuickIpSwitcher
             alternateDnsTextBox = CreateValueTextBox();
             AddField(dnsLayout, 4, "alternate_dns", alternateDnsTextBox);
 
-            Label dnsHint = CreateHintLabel("dns_hint");
-            dnsLayout.Controls.Add(dnsHint, 1, 5);
+            GroupBox proxyGroup = CreateGroupBox("proxy_group");
+            proxyGroup.Margin = new Padding(4, 7, 0, 0);
+            editorLayout.Controls.Add(proxyGroup, 1, 1);
+
+            TableLayoutPanel proxyLayout = new TableLayoutPanel();
+            proxyLayout.Dock = DockStyle.Fill;
+            proxyLayout.ColumnCount = 4;
+            proxyLayout.RowCount = 3;
+            proxyLayout.Padding = new Padding(8, 10, 8, 2);
+            proxyLayout.BackColor = Color.White;
+            proxyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            proxyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 43F));
+            proxyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 13F));
+            proxyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 24F));
+            proxyLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+            proxyLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+            proxyLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            proxyGroup.Controls.Add(proxyLayout);
+
+            noProxyRadioButton = CreateRadioButton("proxy_no_proxy");
+            noProxyRadioButton.Margin = new Padding(0);
+            proxyLayout.Controls.Add(noProxyRadioButton, 0, 0);
+            proxyLayout.SetColumnSpan(noProxyRadioButton, 4);
+
+            manualProxyRadioButton = CreateRadioButton("proxy_manual");
+            manualProxyRadioButton.Margin = new Padding(0);
+            proxyLayout.Controls.Add(manualProxyRadioButton, 0, 1);
+            proxyLayout.SetColumnSpan(manualProxyRadioButton, 4);
+
+            proxyAddressTextBox = CreatePlainTextBox();
+            proxyAddressTextBox.MaxLength = 255;
+            proxyAddressTextBox.Margin = new Padding(0, 2, 8, 2);
+
+            proxyPortTextBox = CreatePlainTextBox();
+            proxyPortTextBox.MaxLength = 5;
+            proxyPortTextBox.Margin = new Padding(0, 2, 0, 2);
+
+            Label proxyAddressLabel = new Label();
+            Localization.Bind(proxyAddressLabel, "proxy_address");
+            proxyAddressLabel.Dock = DockStyle.Fill;
+            proxyAddressLabel.TextAlign = ContentAlignment.MiddleLeft;
+            proxyAddressLabel.Font = new Font(
+                UiTheme.BodyFont.FontFamily,
+                8.25F,
+                FontStyle.Regular);
+            proxyAddressLabel.ForeColor = Color.FromArgb(83, 96, 113);
+            proxyAddressLabel.BackColor = Color.White;
+            proxyLayout.Controls.Add(proxyAddressLabel, 0, 2);
+            proxyLayout.Controls.Add(
+                CreateCenteredTextBoxHost(proxyAddressTextBox, new Padding(0, 0, 8, 0)),
+                1,
+                2);
+
+            Label proxyPortLabel = new Label();
+            Localization.Bind(proxyPortLabel, "proxy_port");
+            proxyPortLabel.Dock = DockStyle.Fill;
+            proxyPortLabel.TextAlign = ContentAlignment.MiddleLeft;
+            proxyPortLabel.Font = new Font(
+                UiTheme.BodyFont.FontFamily,
+                8.25F,
+                FontStyle.Regular);
+            proxyPortLabel.ForeColor = Color.FromArgb(83, 96, 113);
+            proxyPortLabel.BackColor = Color.White;
+            proxyLayout.Controls.Add(proxyPortLabel, 2, 2);
+            proxyLayout.Controls.Add(
+                CreateCenteredTextBoxHost(proxyPortTextBox, new Padding(0)),
+                3,
+                2);
 
             Label footerNote = new Label();
             Localization.Bind(footerNote, "footer_note");
@@ -448,11 +538,15 @@ namespace QuickIpSwitcher
             footerNote.TextAlign = ContentAlignment.MiddleLeft;
             footerNote.ForeColor = Color.FromArgb(113, 125, 141);
             footerNote.BackColor = Color.White;
-            editorLayout.Controls.Add(footerNote, 0, 1);
+            editorLayout.Controls.Add(footerNote, 0, 2);
             editorLayout.SetColumnSpan(footerNote, 2);
 
             configureIpCheckBox.CheckedChanged += UpdateControlStates;
             configureDnsCheckBox.CheckedChanged += UpdateControlStates;
+            noProxyRadioButton.CheckedChanged += UpdateControlStates;
+            noProxyRadioButton.CheckedChanged += MarkSettingsDirty;
+            manualProxyRadioButton.CheckedChanged += UpdateControlStates;
+            manualProxyRadioButton.CheckedChanged += MarkSettingsDirty;
             Ipv4InputControl[] inputControls = new Ipv4InputControl[]
             {
                 ipAddressTextBox,
@@ -465,6 +559,8 @@ namespace QuickIpSwitcher
             {
                 inputControls[i].TextChanged += MarkSettingsDirty;
             }
+            proxyAddressTextBox.TextChanged += MarkSettingsDirty;
+            proxyPortTextBox.TextChanged += MarkSettingsDirty;
 
             autoSaveTimer = new Timer();
             autoSaveTimer.Interval = 600;
@@ -475,6 +571,14 @@ namespace QuickIpSwitcher
                 SaveApplicationSettings(false);
             };
 
+            monitorLayoutTimer = new Timer();
+            monitorLayoutTimer.Interval = 180;
+            monitorLayoutTimer.Tick += delegate
+            {
+                monitorLayoutTimer.Stop();
+                EnsureWindowFitsCurrentMonitor();
+            };
+
             RebuildSetButtons();
             RefreshAdapters(false);
             LoadProfileToEditor();
@@ -482,6 +586,8 @@ namespace QuickIpSwitcher
             Localization.Apply(this);
             FormClosed += delegate
             {
+                monitorLayoutTimer.Stop();
+                monitorLayoutTimer.Dispose();
                 trayIcon.Visible = false;
                 trayIcon.Dispose();
                 trayMenu.Dispose();
@@ -512,6 +618,8 @@ namespace QuickIpSwitcher
             Shown += delegate
             {
                 EnsureSelectedSetVisible();
+                currentMonitorKey = GetCurrentMonitorKey();
+                EnsureWindowFitsCurrentMonitor();
                 if (this.startMinimized)
                 {
                     BeginInvoke(new MethodInvoker(HideToTray));
@@ -584,7 +692,7 @@ namespace QuickIpSwitcher
                 MessageBox.Show(
                     Localization.F(
                         "about_body",
-                        "v1.1.1",
+                        "v1.1.2",
                         SettingsStore.SettingsFilePath),
                     Localization.T("about_title"),
                     MessageBoxButtons.OK,
@@ -687,48 +795,67 @@ namespace QuickIpSwitcher
             header.Paint += delegate(object sender, PaintEventArgs e)
             {
                 UiTheme.PaintHeaderBackground(header, e, header.ClientRectangle);
+            };
+
+            TableLayoutPanel contentLayout = new TableLayoutPanel();
+            contentLayout.Dock = DockStyle.Fill;
+            contentLayout.ColumnCount = 2;
+            contentLayout.RowCount = 2;
+            contentLayout.Margin = new Padding(0);
+            contentLayout.Padding = new Padding(88, 2, 16, 2);
+            contentLayout.BackColor = UiTheme.HeaderDark;
+            contentLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            contentLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 140F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 55F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
+            header.Controls.Add(contentLayout);
+
+            Panel logoPanel = new Panel();
+            logoPanel.Location = new Point(22, 14);
+            logoPanel.Size = new Size(48, 48);
+            logoPanel.BackColor = UiTheme.HeaderDark;
+            logoPanel.Paint += delegate(object sender, PaintEventArgs e)
+            {
                 UiTheme.DrawNetworkGlobe(
                     e.Graphics,
-                    new Rectangle(22, 16, 50, 50),
+                    new Rectangle(1, 1, 46, 46),
                     UiTheme.HeaderDark,
                     Color.FromArgb(99, 203, 137));
             };
-            Control titleLabel = CreateHeaderLabel(
+            header.Controls.Add(logoPanel);
+            logoPanel.BringToFront();
+
+            Label titleLabel = CreateHeaderLabel(
                 "Quick IP Switcher",
                 new Font(UiTheme.BodyFont.FontFamily, 21F, FontStyle.Bold),
                 Color.White,
-                new Point(88, 11),
-                new Size(520, 37));
-            Localization.Bind((Label)titleLabel, "main_window_title");
-            header.Controls.Add(titleLabel);
+                ContentAlignment.MiddleLeft);
+            Localization.Bind(titleLabel, "main_window_title");
+            contentLayout.Controls.Add(titleLabel, 0, 0);
 
-            Control subtitleLabel = CreateHeaderLabel(
+            Label subtitleLabel = CreateHeaderLabel(
                 "Windows IPv4 网络设置切换器 · 绿色版",
                 new Font(UiTheme.BodyFont.FontFamily, 10F, FontStyle.Regular),
                 UiTheme.MutedText,
-                new Point(90, 48),
-                new Size(520, 24));
-            Localization.Bind((Label)subtitleLabel, "subtitle");
-            header.Controls.Add(subtitleLabel);
+                ContentAlignment.MiddleLeft);
+            Localization.Bind(subtitleLabel, "subtitle");
+            contentLayout.Controls.Add(subtitleLabel, 0, 1);
 
-            Control adminLabel = CreateHeaderLabel(
+            Label adminLabel = CreateHeaderLabel(
                 "管理员模式",
                 new Font(UiTheme.BodyFont.FontFamily, 9F, FontStyle.Bold),
                 Color.White,
-                new Point(795, 27),
-                new Size(135, 28),
                 ContentAlignment.MiddleRight);
             Localization.Bind((Label)adminLabel, "admin_mode");
-            header.Controls.Add(adminLabel);
+            contentLayout.Controls.Add(adminLabel, 1, 0);
+            contentLayout.SetRowSpan(adminLabel, 2);
             return header;
         }
 
-        private Control CreateHeaderLabel(
+        private Label CreateHeaderLabel(
             string text,
             Font font,
             Color color,
-            Point location,
-            Size size,
             ContentAlignment alignment)
         {
             Label label = new Label();
@@ -736,31 +863,11 @@ namespace QuickIpSwitcher
             label.Font = font;
             label.ForeColor = color;
             label.BackColor = UiTheme.HeaderDark;
-            label.Location = location;
-            label.Size = size;
+            label.Dock = DockStyle.Fill;
+            label.Margin = new Padding(0);
+            label.AutoSize = false;
             label.TextAlign = alignment;
-            label.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            if (alignment == ContentAlignment.MiddleLeft)
-            {
-                label.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-            }
             return label;
-        }
-
-        private Control CreateHeaderLabel(
-            string text,
-            Font font,
-            Color color,
-            Point location,
-            Size size)
-        {
-            return CreateHeaderLabel(
-                text,
-                font,
-                color,
-                location,
-                size,
-                ContentAlignment.MiddleLeft);
         }
 
         private Button AddActionButton(
@@ -771,9 +878,9 @@ namespace QuickIpSwitcher
             Button button = primary
                 ? UiTheme.CreatePrimaryButton(text)
                 : UiTheme.CreateSecondaryButton(text);
-            button.Width = 126;
-            button.Height = 38;
-            button.Margin = new Padding(0, 0, 0, 9);
+            button.Width = 120;
+            button.Height = 34;
+            button.Margin = new Padding(0, 0, 0, 6);
             parent.Controls.Add(button);
             return button;
         }
@@ -791,10 +898,19 @@ namespace QuickIpSwitcher
         private void AddActionSpacer(FlowLayoutPanel parent)
         {
             Panel spacer = new Panel();
-            spacer.Width = 126;
+            spacer.Width = 120;
             spacer.Height = 10;
-            spacer.Margin = new Padding(0, 4, 0, 8);
+            spacer.Margin = new Padding(0, 3, 0, 4);
             parent.Controls.Add(spacer);
+        }
+
+        private static void ResizeActionButtons(FlowLayoutPanel actionButtons)
+        {
+            int width = Math.Max(0, actionButtons.ClientSize.Width - actionButtons.Padding.Horizontal);
+            for (int i = 0; i < actionButtons.Controls.Count; i++)
+            {
+                actionButtons.Controls[i].Width = width;
+            }
         }
 
         private GroupBox CreateGroupBox(string localizationKey)
@@ -803,9 +919,9 @@ namespace QuickIpSwitcher
             Localization.Bind(group, localizationKey);
             group.Dock = DockStyle.Fill;
             group.Margin = new Padding(0, 0, 0, 10);
-            group.Padding = new Padding(12, 10, 12, 10);
+            group.Padding = new Padding(10, 8, 10, 8);
             group.ForeColor = Color.FromArgb(52, 67, 87);
-            group.Font = new Font(UiTheme.BodyFont.FontFamily, 9F, FontStyle.Bold);
+            group.Font = new Font(UiTheme.BodyFont.FontFamily, 8.5F, FontStyle.Regular);
             group.BackColor = Color.White;
             return group;
         }
@@ -816,17 +932,17 @@ namespace QuickIpSwitcher
             table.Dock = DockStyle.Fill;
             table.ColumnCount = 2;
             table.RowCount = rowCount;
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 132F));
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            table.Padding = new Padding(10, 24, 10, 4);
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42F));
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58F));
+            table.Padding = new Padding(8, 10, 8, 2);
             table.BackColor = Color.White;
 
-            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
-            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
+            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 29F));
+            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 29F));
             for (int i = 3; i < rowCount - 1; i++)
             {
-                table.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
+                table.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
             }
             table.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             return table;
@@ -836,6 +952,10 @@ namespace QuickIpSwitcher
         {
             CheckBox checkBox = new CheckBox();
             Localization.Bind(checkBox, localizationKey);
+            checkBox.Font = new Font(
+                UiTheme.BodyFont.FontFamily,
+                8.25F,
+                FontStyle.Regular);
             checkBox.AutoSize = false;
             checkBox.Dock = DockStyle.Fill;
             checkBox.ForeColor = Color.FromArgb(42, 57, 76);
@@ -847,6 +967,10 @@ namespace QuickIpSwitcher
         {
             RadioButton radioButton = new RadioButton();
             Localization.Bind(radioButton, localizationKey);
+            radioButton.Font = new Font(
+                UiTheme.BodyFont.FontFamily,
+                8.25F,
+                FontStyle.Regular);
             radioButton.AutoSize = false;
             radioButton.Dock = DockStyle.Fill;
             radioButton.ForeColor = Color.FromArgb(64, 77, 94);
@@ -861,6 +985,49 @@ namespace QuickIpSwitcher
             return textBox;
         }
 
+        private TextBox CreatePlainTextBox()
+        {
+            TextBox textBox = new TextBox();
+            textBox.Dock = DockStyle.Fill;
+            textBox.Margin = new Padding(0, 3, 20, 3);
+            textBox.Font = new Font(UiTheme.BodyFont.FontFamily, 8.5F, FontStyle.Regular);
+            return textBox;
+        }
+
+        private static Panel CreateCenteredTextBoxHost(TextBox textBox, Padding margin)
+        {
+            Panel host = new Panel();
+            host.Dock = DockStyle.Fill;
+            host.Margin = margin;
+            host.BackColor = Color.White;
+
+            textBox.BorderStyle = BorderStyle.FixedSingle;
+            textBox.Dock = DockStyle.None;
+            textBox.Margin = new Padding(0);
+            textBox.Height = 23;
+            host.Controls.Add(textBox);
+
+            host.Layout += delegate
+            {
+                int top = Math.Max(0, (host.ClientSize.Height - textBox.Height) / 2);
+                textBox.SetBounds(
+                    0,
+                    top,
+                    Math.Max(0, host.ClientSize.Width),
+                    textBox.Height);
+            };
+            host.Resize += delegate
+            {
+                int top = Math.Max(0, (host.ClientSize.Height - textBox.Height) / 2);
+                textBox.SetBounds(
+                    0,
+                    top,
+                    Math.Max(0, host.ClientSize.Width),
+                    textBox.Height);
+            };
+            return host;
+        }
+
         private void AddField(
             TableLayoutPanel table,
             int row,
@@ -871,6 +1038,10 @@ namespace QuickIpSwitcher
             Localization.Bind(fieldLabel, labelKey);
             fieldLabel.Dock = DockStyle.Fill;
             fieldLabel.TextAlign = ContentAlignment.MiddleLeft;
+            fieldLabel.Font = new Font(
+                UiTheme.BodyFont.FontFamily,
+                8.25F,
+                FontStyle.Regular);
             fieldLabel.ForeColor = Color.FromArgb(83, 96, 113);
             fieldLabel.BackColor = Color.White;
             table.Controls.Add(fieldLabel, 0, row);
@@ -885,7 +1056,7 @@ namespace QuickIpSwitcher
             label.Dock = DockStyle.Fill;
             label.TextAlign = ContentAlignment.MiddleLeft;
             label.ForeColor = Color.FromArgb(117, 129, 145);
-            label.Font = new Font(UiTheme.BodyFont.FontFamily, 8.5F, FontStyle.Regular);
+            label.Font = new Font(UiTheme.BodyFont.FontFamily, 8F, FontStyle.Regular);
             label.BackColor = Color.White;
             return label;
         }
@@ -1051,7 +1222,7 @@ namespace QuickIpSwitcher
                     button.AutoEllipsis = true;
                     button.FlatStyle = FlatStyle.Flat;
                     button.FlatAppearance.BorderSize = 1;
-                    button.Font = new Font(UiTheme.BodyFont.FontFamily, 8.5F, FontStyle.Bold);
+                    button.Font = new Font(UiTheme.BodyFont.FontFamily, 8F, FontStyle.Bold);
                     button.Cursor = Cursors.Hand;
                     button.UseVisualStyleBackColor = false;
                     button.Click += delegate { SelectSet(setIndex); };
@@ -1207,16 +1378,10 @@ namespace QuickIpSwitcher
 
         private void UpdateSetNavigationButtons()
         {
-            int totalWidth = 0;
-            for (int i = 0; i < setButtonsPanel.Controls.Count; i++)
-            {
-                totalWidth += setButtonsPanel.Controls[i].Width;
-            }
-            totalWidth += Math.Max(0, (setButtonsPanel.Controls.Count - 1) * 3);
-
-            previousSetsButton.Enabled = setScrollOffset > 0;
+            previousSetsButton.Enabled = selectedSetIndex > 0;
             nextSetsButton.Enabled =
-                totalWidth - setScrollOffset > setButtonsPanel.ClientSize.Width;
+                selectedSetIndex >= 0 &&
+                selectedSetIndex < applicationSettings.Sets.Count - 1;
         }
 
         private void UpdateSetButtonStyles()
@@ -1292,6 +1457,11 @@ namespace QuickIpSwitcher
                 staticDnsRadioButton.Checked = !profile.UseAutomaticDns;
                 preferredDnsTextBox.Text = profile.PreferredDns ?? string.Empty;
                 alternateDnsTextBox.Text = profile.AlternateDns ?? string.Empty;
+
+                manualProxyRadioButton.Checked = profile.UseProxy;
+                noProxyRadioButton.Checked = !profile.UseProxy;
+                proxyAddressTextBox.Text = profile.ProxyAddress ?? string.Empty;
+                proxyPortTextBox.Text = profile.ProxyPort ?? string.Empty;
             }
             finally
             {
@@ -1320,6 +1490,11 @@ namespace QuickIpSwitcher
             profile.UseAutomaticDns = automaticDnsRadioButton.Checked;
             profile.PreferredDns = preferredDnsTextBox.Text.Trim();
             profile.AlternateDns = alternateDnsTextBox.Text.Trim();
+
+            profile.ConfigureProxy = true;
+            profile.UseProxy = manualProxyRadioButton.Checked;
+            profile.ProxyAddress = proxyAddressTextBox.Text.Trim();
+            profile.ProxyPort = proxyPortTextBox.Text.Trim();
 
             applicationSettings.SelectedSetIndex = selectedSetIndex;
             AdapterDescriptor adapter = adapterComboBox.SelectedItem as AdapterDescriptor;
@@ -1383,6 +1558,12 @@ namespace QuickIpSwitcher
             staticDnsRadioButton.Enabled = dnsEnabled;
             preferredDnsTextBox.Enabled = useStaticDns;
             alternateDnsTextBox.Enabled = useStaticDns;
+
+            bool editProxy = manualProxyRadioButton.Checked;
+            noProxyRadioButton.Enabled = true;
+            manualProxyRadioButton.Enabled = true;
+            proxyAddressTextBox.Enabled = editProxy;
+            proxyPortTextBox.Enabled = editProxy;
         }
 
         private void AdapterSelectionChanged(object sender, EventArgs e)
@@ -1586,6 +1767,7 @@ namespace QuickIpSwitcher
             try
             {
                 CurrentConfiguration current = NetworkConfigurationService.ReadCurrent(adapter);
+                CurrentConfiguration currentProxy = ProxyConfigurationService.ReadCurrent();
                 loadingControls = true;
                 try
                 {
@@ -1601,6 +1783,11 @@ namespace QuickIpSwitcher
                     staticDnsRadioButton.Checked = !current.UseAutomaticDns;
                     preferredDnsTextBox.Text = current.PreferredDns ?? string.Empty;
                     alternateDnsTextBox.Text = current.AlternateDns ?? string.Empty;
+
+                    manualProxyRadioButton.Checked = currentProxy.UseProxy;
+                    noProxyRadioButton.Checked = !currentProxy.UseProxy;
+                    proxyAddressTextBox.Text = currentProxy.ProxyAddress ?? string.Empty;
+                    proxyPortTextBox.Text = currentProxy.ProxyPort ?? string.Empty;
                 }
                 finally
                 {
@@ -1657,7 +1844,30 @@ namespace QuickIpSwitcher
             {
                 SetStatus(Localization.T("status_applying"));
                 Application.DoEvents();
-                ApplyResult result = NetworkConfigurationService.Apply(adapter, profile);
+                ApplyResult result = new ApplyResult();
+                result.Success = true;
+                result.Message = string.Empty;
+
+                if (profile.ConfigureIp || profile.ConfigureDns)
+                {
+                    result = NetworkConfigurationService.Apply(adapter, profile);
+                }
+
+                if (result.Success && profile.ConfigureProxy)
+                {
+                    ApplyResult proxyResult = ProxyConfigurationService.Apply(profile);
+                    if (!proxyResult.Success)
+                    {
+                        result = proxyResult;
+                    }
+                    else if (!string.IsNullOrEmpty(proxyResult.Message))
+                    {
+                        result.Message = string.IsNullOrEmpty(result.Message)
+                            ? proxyResult.Message
+                            : result.Message + "\r\n" + proxyResult.Message;
+                    }
+                }
+
                 SaveApplicationSettings(false);
 
                 if (result.Success)
@@ -1671,6 +1881,7 @@ namespace QuickIpSwitcher
                                 adapter.DisplayName,
                                 GetIpModeText(profile),
                                 GetDnsModeText(profile),
+                                GetProxyModeText(profile),
                                 result.Message),
                             Localization.T("apply_success_title"),
                             MessageBoxButtons.OK,
@@ -1722,10 +1933,22 @@ namespace QuickIpSwitcher
                 profile.UseAutomaticDns ? "mode_automatic" : "mode_manual");
         }
 
+        private string GetProxyModeText(NetworkProfile profile)
+        {
+            if (!profile.ConfigureProxy)
+            {
+                return Localization.T("mode_unchanged");
+            }
+            return Localization.T(
+                profile.UseProxy ? "mode_enabled" : "mode_disabled");
+        }
+
         private bool ValidateProfile(NetworkProfile profile, out string message)
         {
             message = string.Empty;
-            if (!profile.ConfigureIp && !profile.ConfigureDns)
+            if (!profile.ConfigureIp &&
+                !profile.ConfigureDns &&
+                !profile.ConfigureProxy)
             {
                 message = Localization.T("at_least_one_config");
                 return false;
@@ -1777,6 +2000,33 @@ namespace QuickIpSwitcher
                 {
                     message = Localization.T("duplicate_dns");
                     alternateDnsTextBox.SelectFirstEmptyOctet();
+                    return false;
+                }
+            }
+
+            if (profile.ConfigureProxy && profile.UseProxy)
+            {
+                string proxyAddress = (profile.ProxyAddress ?? string.Empty).Trim();
+                if (proxyAddress.Length == 0 ||
+                    proxyAddress.IndexOfAny(
+                        new char[] { ' ', '\t', '\r', '\n', ';', '/', '\\', ':' }) >= 0)
+                {
+                    message = Localization.T("invalid_proxy_address");
+                    proxyAddressTextBox.Focus();
+                    return false;
+                }
+
+                int proxyPort;
+                if (!int.TryParse(
+                    profile.ProxyPort,
+                    System.Globalization.NumberStyles.None,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out proxyPort) ||
+                    proxyPort < 1 ||
+                    proxyPort > 65535)
+                {
+                    message = Localization.T("invalid_proxy_port");
+                    proxyPortTextBox.Focus();
                     return false;
                 }
             }
@@ -1838,6 +2088,108 @@ namespace QuickIpSwitcher
             {
                 hidingToTray = true;
                 BeginInvoke(new MethodInvoker(HideToTray));
+            }
+
+            if (!enforcingWindowMinimum &&
+                Visible &&
+                WindowState == FormWindowState.Normal &&
+                (ClientSize.Width < MinimumReadableClientSize.Width ||
+                 ClientSize.Height < MinimumReadableClientSize.Height))
+            {
+                ScheduleWindowFit();
+            }
+        }
+
+        protected override void OnMove(EventArgs e)
+        {
+            base.OnMove(e);
+            if (!Visible || WindowState != FormWindowState.Normal)
+            {
+                return;
+            }
+
+            string monitorKey = GetCurrentMonitorKey();
+            if (!string.Equals(monitorKey, currentMonitorKey, StringComparison.Ordinal))
+            {
+                currentMonitorKey = monitorKey;
+                ScheduleWindowFit();
+            }
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            base.WndProc(ref m);
+
+            if (m.Msg == WmDpiChanged &&
+                IsHandleCreated &&
+                !IsDisposed &&
+                Visible)
+            {
+                ScheduleWindowFit();
+            }
+        }
+
+        private string GetCurrentMonitorKey()
+        {
+            Screen screen = Screen.FromControl(this);
+            return screen.DeviceName + "|" + screen.Bounds;
+        }
+
+        private void ScheduleWindowFit()
+        {
+            if (monitorLayoutTimer == null || IsDisposed)
+            {
+                return;
+            }
+
+            monitorLayoutTimer.Stop();
+            monitorLayoutTimer.Start();
+        }
+
+        private void EnsureWindowFitsCurrentMonitor()
+        {
+            if (!IsHandleCreated || IsDisposed || WindowState != FormWindowState.Normal)
+            {
+                return;
+            }
+
+            int chromeWidth = Math.Max(16, Width - ClientSize.Width);
+            int chromeHeight = Math.Max(39, Height - ClientSize.Height);
+            Rectangle workingArea = Screen.FromControl(this).WorkingArea;
+            int maximumClientWidth = Math.Max(640, workingArea.Width - chromeWidth - 16);
+            int maximumClientHeight = Math.Max(480, workingArea.Height - chromeHeight - 16);
+            int targetClientWidth = Math.Min(
+                Math.Max(ClientSize.Width, MinimumReadableClientSize.Width),
+                maximumClientWidth);
+            int targetClientHeight = Math.Min(
+                Math.Max(ClientSize.Height, MinimumReadableClientSize.Height),
+                maximumClientHeight);
+
+            if (targetClientWidth == ClientSize.Width &&
+                targetClientHeight == ClientSize.Height)
+            {
+                return;
+            }
+
+            int targetWidth = targetClientWidth + chromeWidth;
+            int targetHeight = targetClientHeight + chromeHeight;
+            int targetX = Bounds.X + ((Bounds.Width - targetWidth) / 2);
+            int targetY = Bounds.Y + ((Bounds.Height - targetHeight) / 2);
+            targetX = Math.Max(workingArea.Left + 8, targetX);
+            targetY = Math.Max(workingArea.Top + 8, targetY);
+            targetX = Math.Min(targetX, workingArea.Right - targetWidth - 8);
+            targetY = Math.Min(targetY, workingArea.Bottom - targetHeight - 8);
+
+            enforcingWindowMinimum = true;
+            try
+            {
+                Bounds = new Rectangle(targetX, targetY, targetWidth, targetHeight);
+                PerformLayout();
+                Invalidate(true);
+            }
+            finally
+            {
+                enforcingWindowMinimum = false;
             }
         }
 
@@ -1917,12 +2269,12 @@ namespace QuickIpSwitcher
 
         private void ShowFromTray()
         {
-            trayIcon.Visible = false;
             ShowInTaskbar = true;
             Show();
             WindowState = FormWindowState.Normal;
             Activate();
             BringToFront();
+            trayIcon.Visible = true;
         }
 
         private void RequestExit()

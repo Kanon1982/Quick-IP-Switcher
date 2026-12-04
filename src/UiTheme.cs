@@ -22,11 +22,11 @@ namespace QuickIpSwitcher
             {
                 try
                 {
-                    return new Font("Microsoft YaHei UI", 9F, FontStyle.Regular);
+                    return new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
                 }
                 catch
                 {
-                    return new Font("Microsoft YaHei", 9F, FontStyle.Regular);
+                    return new Font("Microsoft YaHei", 8.5F, FontStyle.Regular);
                 }
             }
         }
@@ -147,7 +147,7 @@ namespace QuickIpSwitcher
         {
             Button button = new Button();
             button.Text = text;
-            button.Font = new Font(BodyFont.FontFamily, 9F, FontStyle.Bold);
+            button.Font = new Font(BodyFont.FontFamily, 8.5F, FontStyle.Bold);
             button.Height = 36;
             button.FlatStyle = FlatStyle.Flat;
             button.FlatAppearance.BorderSize = 1;

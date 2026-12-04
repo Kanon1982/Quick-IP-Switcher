@@ -94,6 +94,14 @@ namespace QuickIpSwitcher
             Add("preferred_dns", "Preferred DNS", "首选 DNS", "慣用 DNS", "पसंदीदा DNS", "DNS preferido", "DNS المفضل");
             Add("alternate_dns", "Alternate DNS", "备用 DNS", "其他 DNS", "वैकल्पिक DNS", "DNS alternativo", "DNS البديل");
             Add("dns_hint", "Alternate DNS may be blank. Manual DNS uses a static server list.", "备用 DNS 可以留空。手动 DNS 会使用静态服务器列表。", "其他 DNS 可留空。手動 DNS 會使用靜態伺服器清單。", "वैकल्पिक DNS खाली छोड़ा जा सकता है। मैन्युअल DNS स्थिर सर्वर सूची उपयोग करता है।", "El DNS alternativo puede quedar vacío. El DNS manual usa una lista estática.", "يمكن ترك DNS البديل فارغًا. يستخدم DNS اليدوي قائمة خوادم ثابتة.");
+            Add("proxy_group", "Proxy Server", "代理服务器", "Proxy 伺服器", "प्रॉक्सी सर्वर", "Servidor proxy", "خادم الوكيل");
+            Add("configure_proxy", "Configure proxy server", "配置代理服务器", "設定 Proxy 伺服器", "प्रॉक्सी सर्वर कॉन्फ़िगर करें", "Configurar servidor proxy", "تكوين خادم الوكيل");
+            Add("use_proxy", "Use a proxy server for your LAN", "为局域网使用代理服务器", "為區域網路使用 Proxy 伺服器", "LAN के लिए प्रॉक्सी सर्वर उपयोग करें", "Usar un servidor proxy para la LAN", "استخدام خادم وكيل للشبكة المحلية");
+            Add("proxy_no_proxy", "Do not use a proxy server", "不使用代理服务器", "不使用 Proxy 伺服器", "प्रॉक्सी सर्वर का उपयोग न करें", "No usar un servidor proxy", "عدم استخدام خادم وكيل");
+            Add("proxy_manual", "Use the following proxy server", "使用下面的代理服务器", "使用下列 Proxy 伺服器", "निम्न प्रॉक्सी सर्वर का उपयोग करें", "Usar el siguiente servidor proxy", "استخدام خادم الوكيل التالي");
+            Add("proxy_address", "Address", "地址", "位址", "पता", "Dirección", "العنوان");
+            Add("proxy_port", "Port", "端口", "連接埠", "पोर्ट", "Puerto", "المنفذ");
+            Add("proxy_hint", "Enter a host name or IP address without http://. The proxy setting applies to the current Windows user.", "只填写主机名或 IP 地址，不要包含 http://。代理设置应用于当前 Windows 用户。", "只填寫主機名稱或 IP 位址，不要包含 http://。Proxy 設定會套用到目前 Windows 使用者。", "http:// के बिना होस्ट नाम या IP पता दर्ज करें। प्रॉक्सी सेटिंग वर्तमान Windows उपयोगकर्ता पर लागू होती है।", "Introduce un host o IP sin http://. La configuración se aplica al usuario actual de Windows.", "أدخل اسم مضيف أو عنوان IP دون http://. ينطبق إعداد الوكيل على مستخدم Windows الحالي.");
             Add("footer_note", "Changes are written to Windows only when you click Apply.", "修改只会在点击“应用”后写入 Windows 网络设置。", "變更只會在點擊「套用」後寫入 Windows 網路設定。", "परिवर्तन केवल तब Windows में लिखे जाएंगे जब आप लागू करें पर क्लिक करेंगे।", "Los cambios solo se aplican a Windows al pulsar Aplicar.", "لن تُكتب التغييرات في Windows إلا عند النقر على تطبيق.");
 
             Add("status_ready", "Ready", "就绪", "就緒", "तैयार", "Listo", "جاهز");
@@ -114,13 +122,15 @@ namespace QuickIpSwitcher
             Add("status_language_changed", "Language changed to {0}.", "语言已切换为{0}。", "語言已切換為{0}。", "भाषा {0} में बदली गई।", "Idioma cambiado a {0}.", "تم تغيير اللغة إلى {0}.");
 
             Add("select_adapter_first", "Select a network adapter first.", "请先选择网络适配器。", "請先選擇網路卡。", "पहले नेटवर्क अडैप्टर चुनें।", "Selecciona primero un adaptador de red.", "حدد محول الشبكة أولاً.");
-            Add("at_least_one_config", "Select at least Configure IP or Configure DNS.", "请至少勾选“配置 IP 地址”或“配置 DNS 服务器”。", "請至少勾選「設定 IP 位址」或「設定 DNS 伺服器」。", "कम से कम IP या DNS कॉन्फ़िगर करें चुनें।", "Selecciona al menos Configurar IP o Configurar DNS.", "حدد تكوين IP أو تكوين DNS على الأقل.");
+            Add("at_least_one_config", "Select at least one of Configure IP, Configure DNS, or Configure proxy.", "请至少勾选“配置 IP 地址”“配置 DNS 服务器”或“配置代理服务器”中的一项。", "請至少勾選「設定 IP 位址」「設定 DNS 伺服器」或「設定 Proxy 伺服器」其中一項。", "IP, DNS या प्रॉक्सी में से कम से कम एक कॉन्फ़िगर करें।", "Selecciona al menos Configurar IP, Configurar DNS o Configurar proxy.", "حدد تكوين IP أو DNS أو الوكيل على الأقل.");
             Add("invalid_ip", "Enter a valid static IP address, for example 192.168.1.101.", "请输入有效的静态 IP 地址，例如 192.168.1.101。", "請輸入有效的靜態 IP 位址，例如 192.168.1.101。", "मान्य स्थिर IP पता दर्ज करें, जैसे 192.168.1.101।", "Introduce una dirección IP estática válida, por ejemplo 192.168.1.101.", "أدخل عنوان IP ثابتًا صالحًا، مثل 192.168.1.101.");
             Add("invalid_mask", "Enter a valid subnet mask, for example 255.255.255.0.", "请输入有效的子网掩码，例如 255.255.255.0。", "請輸入有效的子網路遮罩，例如 255.255.255.0。", "मान्य सबनेट मास्क दर्ज करें, जैसे 255.255.255.0।", "Introduce una máscara de subred válida, por ejemplo 255.255.255.0.", "أدخل قناع شبكة فرعية صالحًا، مثل 255.255.255.0.");
             Add("invalid_gateway", "The default gateway is invalid. Leave it blank or enter a value such as 192.168.1.1.", "默认网关格式无效。可以留空，或输入例如 192.168.1.1。", "預設閘道格式無效。可留空或輸入例如 192.168.1.1。", "डिफ़ॉल्ट गेटवे अमान्य है। इसे खाली छोड़ें या 192.168.1.1 जैसा मान दर्ज करें।", "La puerta de enlace no es válida. Déjala vacía o introduce, por ejemplo, 192.168.1.1.", "البوابة الافتراضية غير صالحة. اتركها فارغة أو أدخل قيمة مثل 192.168.1.1.");
             Add("invalid_preferred_dns", "Enter a valid preferred DNS address, for example 8.8.8.8.", "请输入有效的首选 DNS，例如 8.8.8.8。", "請輸入有效的慣用 DNS，例如 8.8.8.8。", "मान्य पसंदीदा DNS दर्ज करें, जैसे 8.8.8.8।", "Introduce un DNS preferido válido, por ejemplo 8.8.8.8.", "أدخل عنوان DNS مفضلاً صالحًا، مثل 8.8.8.8.");
             Add("invalid_alternate_dns", "The alternate DNS address is invalid. Leave it blank or enter a value such as 8.8.4.4.", "备用 DNS 格式无效。可以留空，或输入例如 8.8.4.4。", "其他 DNS 格式無效。可留空或輸入例如 8.8.4.4。", "वैकल्पिक DNS अमान्य है। इसे खाली छोड़ें या 8.8.4.4 जैसा मान दर्ज करें।", "El DNS alternativo no es válido. Déjalo vacío o introduce, por ejemplo, 8.8.4.4.", "عنوان DNS البديل غير صالح. اتركه فارغًا أو أدخل قيمة مثل 8.8.4.4.");
             Add("duplicate_dns", "Preferred and alternate DNS must be different.", "首选 DNS 和备用 DNS 不应相同。", "慣用 DNS 和其他 DNS 不應相同。", "पसंदीदा और वैकल्पिक DNS अलग होने चाहिए।", "El DNS preferido y el alternativo deben ser distintos.", "يجب أن يكون DNS المفضل والبديل مختلفين.");
+            Add("invalid_proxy_address", "Enter a proxy host name or IP address without http://.", "请输入代理服务器主机名或 IP 地址，不要包含 http://。", "請輸入 Proxy 主機名稱或 IP 位址，不要包含 http://。", "http:// के बिना प्रॉक्सी होस्ट नाम या IP पता दर्ज करें।", "Introduce un host o IP de proxy sin http://.", "أدخل اسم مضيف أو عنوان IP للوكيل دون http://.");
+            Add("invalid_proxy_port", "Enter a proxy port from 1 to 65535.", "请输入 1 到 65535 之间的代理端口。", "請輸入 1 到 65535 之間的 Proxy 連接埠。", "1 से 65535 तक प्रॉक्सी पोर्ट दर्ज करें।", "Introduce un puerto proxy entre 1 y 65535.", "أدخل منفذ وكيل بين 1 و65535.");
             Add("check_config_title", "Check configuration", "请检查配置", "請檢查設定", "कॉन्फ़िगरेशन जाँचें", "Revisar configuración", "تحقق من التكوين");
             Add("read_current_title", "Read current settings", "读取当前设置", "讀取目前設定", "वर्तमान सेटिंग्स पढ़ें", "Leer configuración actual", "قراءة الإعدادات الحالية");
             Add("read_confirm", "Reading the current network settings will overwrite unsaved IP/DNS values in “{0}”.\r\n\r\nContinue?", "读取当前网络设置会覆盖 “{0}” 中尚未保存的 IP/DNS 内容。\r\n\r\n是否继续？", "讀取目前網路設定會覆寫「{0}」中尚未儲存的 IP/DNS 內容。\r\n\r\n是否繼續？", "वर्तमान नेटवर्क सेटिंग्स पढ़ने से “{0}” में असहेजे IP/DNS मान बदल जाएंगे।\r\n\r\nजारी रखें?", "Leer la configuración actual sobrescribirá los valores IP/DNS no guardados de «{0}».\r\n\r\n¿Continuar?", "ستؤدي قراءة إعدادات الشبكة الحالية إلى استبدال قيم IP/DNS غير المحفوظة في «{0}».\r\n\r\nهل تريد المتابعة؟");
@@ -138,7 +148,7 @@ namespace QuickIpSwitcher
             Add("save_failed_message", "Unable to save configuration:\r\n\r\n{0}", "无法保存配置：\r\n\r\n{0}", "無法儲存設定：\r\n\r\n{0}", "कॉन्फ़िगरेशन सहेजा नहीं जा सका:\r\n\r\n{0}", "No se pudo guardar la configuración:\r\n\r\n{0}", "تعذر حفظ التكوين:\r\n\r\n{0}");
             Add("save_failed_exit", "{0}\r\n\r\nExit anyway?", "{0}\r\n\r\n仍要退出吗？", "{0}\r\n\r\n仍要結束嗎？", "{0}\r\n\r\nफिर भी बाहर निकलें?", "{0}\r\n\r\n¿Salir de todos modos?", "{0}\r\n\r\nهل تريد الخروج على أي حال؟");
             Add("apply_success_title", "Applied", "应用成功", "套用成功", "लागू हुआ", "Aplicado", "تم التطبيق");
-            Add("apply_success_message", "Network settings were applied successfully.\r\n\r\nAdapter: {0}\r\nIP mode: {1}\r\nDNS mode: {2}\r\n\r\n{3}", "网络设置已成功应用。\r\n\r\n网络适配器：{0}\r\nIP 模式：{1}\r\nDNS 模式：{2}\r\n\r\n{3}", "網路設定已成功套用。\r\n\r\n網路卡：{0}\r\nIP 模式：{1}\r\nDNS 模式：{2}\r\n\r\n{3}", "नेटवर्क सेटिंग्स सफलतापूर्वक लागू हुईं।\r\n\r\nअडैप्टर: {0}\r\nIP मोड: {1}\r\nDNS मोड: {2}\r\n\r\n{3}", "La configuración de red se aplicó correctamente.\r\n\r\nAdaptador: {0}\r\nModo IP: {1}\r\nModo DNS: {2}\r\n\r\n{3}", "تم تطبيق إعدادات الشبكة بنجاح.\r\n\r\nالمحول: {0}\r\nوضع IP: {1}\r\nوضع DNS: {2}\r\n\r\n{3}");
+            Add("apply_success_message", "Network settings were applied successfully.\r\n\r\nAdapter: {0}\r\nIP mode: {1}\r\nDNS mode: {2}\r\nProxy mode: {3}\r\n\r\n{4}", "网络设置已成功应用。\r\n\r\n网络适配器：{0}\r\nIP 模式：{1}\r\nDNS 模式：{2}\r\n代理模式：{3}\r\n\r\n{4}", "網路設定已成功套用。\r\n\r\n網路卡：{0}\r\nIP 模式：{1}\r\nDNS 模式：{2}\r\nProxy 模式：{3}\r\n\r\n{4}", "नेटवर्क सेटिंग्स सफलतापूर्वक लागू हुईं।\r\n\r\nअडैप्टर: {0}\r\nIP मोड: {1}\r\nDNS मोड: {2}\r\nप्रॉक्सी मोड: {3}\r\n\r\n{4}", "La configuración se aplicó correctamente.\r\n\r\nAdaptador: {0}\r\nModo IP: {1}\r\nModo DNS: {2}\r\nModo proxy: {3}\r\n\r\n{4}", "تم تطبيق إعدادات الشبكة بنجاح.\r\n\r\nالمحول: {0}\r\nوضع IP: {1}\r\nوضع DNS: {2}\r\nوضع الوكيل: {3}\r\n\r\n{4}");
             Add("apply_failed_title", "Apply failed", "应用失败", "套用失敗", "लागू करना विफल", "Error al aplicar", "فشل التطبيق");
             Add("apply_failed_message", "Network settings could not be applied.\r\n\r\n{0}", "网络设置未能成功应用。\r\n\r\n{0}", "網路設定未能成功套用。\r\n\r\n{0}", "नेटवर्क सेटिंग्स लागू नहीं हो सकीं।\r\n\r\n{0}", "No se pudo aplicar la configuración de red.\r\n\r\n{0}", "تعذر تطبيق إعدادات الشبكة.\r\n\r\n{0}");
             Add("apply_exception_message", "An error occurred while applying network settings:\r\n\r\n{0}", "应用网络设置时发生错误：\r\n\r\n{0}", "套用網路設定時發生錯誤：\r\n\r\n{0}", "नेटवर्क सेटिंग्स लागू करते समय त्रुटि हुई:\r\n\r\n{0}", "Se produjo un error al aplicar la configuración:\r\n\r\n{0}", "حدث خطأ أثناء تطبيق إعدادات الشبكة:\r\n\r\n{0}");
@@ -146,6 +156,8 @@ namespace QuickIpSwitcher
             Add("mode_static", "Static", "静态地址", "靜態位址", "स्थिर", "Estática", "ثابت");
             Add("mode_manual", "Manual", "手动设置", "手動設定", "मैन्युअल", "Manual", "يدوي");
             Add("mode_unchanged", "Unchanged", "不修改", "不變更", "अपरिवर्तित", "Sin cambios", "دون تغيير");
+            Add("mode_enabled", "Enabled", "启用", "啟用", "सक्षम", "Habilitado", "ممكّن");
+            Add("mode_disabled", "Disabled", "禁用", "停用", "अक्षम", "Deshabilitado", "معطّل");
             Add("exit_confirm_title", "Confirm exit", "确认退出", "確認結束", "बाहर निकलने की पुष्टि", "Confirmar salida", "تأكيد الخروج");
             Add("exit_confirm_message", "Exit Quick IP Switcher?", "是否退出 Quick IP Switcher？", "是否結束 Quick IP Switcher？", "Quick IP Switcher से बाहर निकलें?", "¿Salir de Quick IP Switcher?", "هل تريد الخروج من Quick IP Switcher؟");
             Add("tooltip_add", "Add a new network profile.", "添加一个新的网络配置 SET。", "新增一個網路設定 SET。", "नई नेटवर्क प्रोफ़ाइल जोड़ें।", "Añadir un nuevo perfil de red.", "إضافة ملف تعريف شبكة جديد.");
@@ -202,6 +214,10 @@ namespace QuickIpSwitcher
             Add("network_command_timeout", "The netsh command timed out.", "netsh 命令执行超时。", "netsh 命令執行逾時。", "netsh कमांड का समय समाप्त हुआ।", "Se agotó el tiempo del comando netsh.", "انتهت مهلة أمر netsh.");
             Add("network_return_code", "netsh returned error code {0}.", "netsh 返回错误代码 {0}。", "netsh 傳回錯誤碼 {0}。", "netsh ने त्रुटि कोड {0} लौटाया।", "netsh devolvió el código de error {0}.", "أرجع netsh رمز الخطأ {0}.");
             Add("network_command_failed", "{0} command failed.", "{0} 设置命令执行失败。", "{0} 設定命令執行失敗。", "{0} कमांड विफल हुआ।", "Error en el comando {0}.", "فشل أمر {0}.");
+            Add("proxy_registry_failed", "Unable to open the current user's Internet proxy settings.", "无法打开当前用户的 Internet 代理设置。", "無法開啟目前使用者的 Internet Proxy 設定。", "वर्तमान उपयोगकर्ता की इंटरनेट प्रॉक्सी सेटिंग नहीं खोली जा सकी।", "No se pudo abrir la configuración de proxy del usuario actual.", "تعذر فتح إعدادات وكيل الإنترنت للمستخدم الحالي.");
+            Add("proxy_verify_failed", "Windows did not confirm the requested proxy setting.", "Windows 未确认代理设置已生效。", "Windows 未確認 Proxy 設定已生效。", "Windows ने अनुरोधित प्रॉक्सी सेटिंग की पुष्टि नहीं की।", "Windows no confirmó la configuración de proxy solicitada.", "لم يؤكد Windows إعداد الوكيل المطلوب.");
+            Add("proxy_apply_success", "Proxy setting applied.", "代理设置已应用。", "Proxy 設定已套用。", "प्रॉक्सी सेटिंग लागू हुई।", "Configuración de proxy aplicada.", "تم تطبيق إعداد الوكيل.");
+            Add("proxy_apply_failed", "Unable to apply proxy settings:\r\n{0}", "无法应用代理设置：\r\n{0}", "無法套用 Proxy 設定：\r\n{0}", "प्रॉक्सी सेटिंग लागू नहीं हो सकी:\r\n{0}", "No se pudo aplicar la configuración de proxy:\r\n{0}", "تعذر تطبيق إعدادات الوكيل:\r\n{0}");
             Add("section_ip", "IP", "IP 地址", "IP 位址", "IP", "IP", "IP");
             Add("section_dns", "DNS", "DNS", "DNS", "DNS", "DNS", "DNS");
             Add("startup_registry_failed", "Unable to open the current user's startup registry key.", "无法打开当前用户的启动项注册表。", "無法開啟目前使用者的啟動登錄機碼。", "वर्तमान उपयोगकर्ता की स्टार्टअप रजिस्ट्री नहीं खोली जा सकी।", "No se pudo abrir el registro de inicio del usuario.", "تعذر فتح مفتاح التسجيل لبدء التشغيل للمستخدم الحالي.");
@@ -247,6 +263,14 @@ namespace QuickIpSwitcher
             Extend("preferred_dns", "優先 DNS", "기본 DNS", "DNS préféré", "Bevorzugter DNS", "Основной DNS");
             Extend("alternate_dns", "代替 DNS", "대체 DNS", "DNS auxiliaire", "Alternativer DNS", "Дополнительный DNS");
             Extend("dns_hint", "代替 DNS は空欄でも構いません。手動 DNS では固定サーバー一覧を使用します。", "대체 DNS는 비워 둘 수 있습니다. 수동 DNS는 고정 서버 목록을 사용합니다.", "Le DNS auxiliaire peut rester vide. Le DNS manuel utilise une liste statique.", "Der alternative DNS kann leer bleiben. Manuelles DNS verwendet eine statische Serverliste.", "Дополнительный DNS можно оставить пустым. Ручной DNS использует статический список.");
+            Extend("proxy_group", "プロキシ サーバー", "프록시 서버", "Serveur proxy", "Proxyserver", "Прокси-сервер");
+            Extend("configure_proxy", "プロキシ サーバーを設定", "프록시 서버 구성", "Configurer le serveur proxy", "Proxyserver konfigurieren", "Настроить прокси-сервер");
+            Extend("use_proxy", "LAN にプロキシ サーバーを使用", "LAN에 프록시 서버 사용", "Utiliser un serveur proxy pour le réseau local", "Proxyserver für LAN verwenden", "Использовать прокси-сервер для локальной сети");
+            Extend("proxy_no_proxy", "プロキシ サーバーを使用しない", "프록시 서버 사용 안 함", "Ne pas utiliser de serveur proxy", "Keinen Proxyserver verwenden", "Не использовать прокси-сервер");
+            Extend("proxy_manual", "次のプロキシ サーバーを使用する", "다음 프록시 서버 사용", "Utiliser le serveur proxy suivant", "Folgenden Proxyserver verwenden", "Использовать следующий прокси-сервер");
+            Extend("proxy_address", "アドレス", "주소", "Adresse", "Adresse", "Адрес");
+            Extend("proxy_port", "ポート", "포트", "Port", "Port", "Порт");
+            Extend("proxy_hint", "http:// を含めず、ホスト名または IP アドレスを入力してください。プロキシ設定は現在の Windows ユーザーに適用されます。", "http:// 없이 호스트 이름 또는 IP 주소를 입력하세요. 프록시 설정은 현재 Windows 사용자에게 적용됩니다.", "Entrez un hôte ou une adresse IP sans http://. Le proxy s'applique à l'utilisateur Windows actuel.", "Hostname oder IP-Adresse ohne http:// eingeben. Die Proxy-Einstellung gilt für den aktuellen Windows-Benutzer.", "Введите имя узла или IP-адрес без http://. Прокси применяется к текущему пользователю Windows.");
             Extend("footer_note", "変更は「適用」をクリックしたときだけ Windows に書き込まれます。", "변경 사항은 적용을 클릭할 때만 Windows에 기록됩니다.", "Les modifications ne sont appliquées à Windows qu'en cliquant sur Appliquer.", "Änderungen werden erst beim Klicken auf Übernehmen auf Windows angewendet.", "Изменения применяются к Windows только после нажатия «Применить».");
             Extend("status_ready", "準備完了", "준비됨", "Prêt", "Bereit", "Готово");
             Extend("status_no_adapter", "設定可能な IPv4 ネットワークアダプターが見つかりません。", "구성 가능한 IPv4 네트워크 어댑터를 찾을 수 없습니다.", "Aucun adaptateur IPv4 configurable trouvé.", "Kein konfigurierbarer IPv4-Netzwerkadapter gefunden.", "Настраиваемый сетевой адаптер IPv4 не найден.");
@@ -265,13 +289,15 @@ namespace QuickIpSwitcher
             Extend("status_read_current", "「{0}」の現在の設定を読み込みました。", "“{0}”의 현재 설정을 불러왔습니다.", "Paramètres actuels lus depuis « {0} ».", "Aktuelle Einstellungen von „{0}“ gelesen.", "Текущие настройки «{0}» загружены.");
             Extend("status_language_changed", "言語を{0}に変更しました。", "언어를 {0}(으)로 변경했습니다.", "Langue changée en {0}.", "Sprache auf {0} geändert.", "Язык изменён на {0}.");
             Extend("select_adapter_first", "先にネットワークアダプターを選択してください。", "먼저 네트워크 어댑터를 선택하세요.", "Sélectionnez d'abord un adaptateur réseau.", "Zuerst einen Netzwerkadapter auswählen.", "Сначала выберите сетевой адаптер.");
-            Extend("at_least_one_config", "IP 設定または DNS 設定の少なくとも一方を選択してください。", "IP 구성 또는 DNS 구성 중 하나 이상을 선택하세요.", "Sélectionnez la configuration IP ou DNS.", "IP- oder DNS-Konfiguration auswählen.", "Выберите настройку IP или DNS.");
+            Extend("at_least_one_config", "IP、DNS、プロキシのいずれかを設定してください。", "IP, DNS 또는 프록시 중 하나 이상을 구성하세요.", "Configurez au moins l'IP, le DNS ou le proxy.", "Mindestens IP, DNS oder Proxy konfigurieren.", "Настройте хотя бы IP, DNS или прокси.");
             Extend("invalid_ip", "有効な固定 IP アドレスを入力してください（例: 192.168.1.101）。", "올바른 고정 IP 주소를 입력하세요(예: 192.168.1.101).", "Saisissez une adresse IP statique valide, par exemple 192.168.1.101.", "Gültige statische IP-Adresse eingeben, z. B. 192.168.1.101.", "Введите допустимый статический IP, например 192.168.1.101.");
             Extend("invalid_mask", "有効なサブネットマスクを入力してください（例: 255.255.255.0）。", "올바른 서브넷 마스크를 입력하세요(예: 255.255.255.0).", "Saisissez un masque de sous-réseau valide, par exemple 255.255.255.0.", "Gültige Subnetzmaske eingeben, z. B. 255.255.255.0.", "Введите допустимую маску подсети, например 255.255.255.0.");
             Extend("invalid_gateway", "既定ゲートウェイが無効です。空欄または 192.168.1.1 などを入力してください。", "기본 게이트웨이가 올바르지 않습니다. 비워 두거나 192.168.1.1처럼 입력하세요.", "La passerelle n'est pas valide. Laissez vide ou saisissez 192.168.1.1.", "Das Gateway ist ungültig. Leer lassen oder z. B. 192.168.1.1 eingeben.", "Шлюз недопустим. Оставьте пустым или введите 192.168.1.1.");
             Extend("invalid_preferred_dns", "有効な優先 DNS を入力してください（例: 8.8.8.8）。", "올바른 기본 DNS를 입력하세요(예: 8.8.8.8).", "Saisissez un DNS préféré valide, par exemple 8.8.8.8.", "Gültigen bevorzugten DNS eingeben, z. B. 8.8.8.8.", "Введите допустимый основной DNS, например 8.8.8.8.");
             Extend("invalid_alternate_dns", "代替 DNS が無効です。空欄または 8.8.4.4 などを入力してください。", "대체 DNS가 올바르지 않습니다. 비워 두거나 8.8.4.4처럼 입력하세요.", "Le DNS auxiliaire n'est pas valide. Laissez vide ou saisissez 8.8.4.4.", "Der alternative DNS ist ungültig. Leer lassen oder z. B. 8.8.4.4 eingeben.", "Дополнительный DNS недопустим. Оставьте пустым или введите 8.8.4.4.");
             Extend("duplicate_dns", "優先 DNS と代替 DNS は別のアドレスにしてください。", "기본 및 대체 DNS는 서로 달라야 합니다.", "Les DNS préféré et auxiliaire doivent être différents.", "Bevorzugter und alternativer DNS müssen sich unterscheiden.", "Основной и дополнительный DNS должны различаться.");
+            Extend("invalid_proxy_address", "http:// を除いたプロキシ ホスト名または IP アドレスを入力してください。", "http:// 없이 프록시 호스트 이름 또는 IP 주소를 입력하세요.", "Entrez un hôte ou une IP proxy sans http://.", "Proxy-Hostname oder IP-Adresse ohne http:// eingeben.", "Введите имя прокси-узла или IP-адрес без http://.");
+            Extend("invalid_proxy_port", "1～65535 のプロキシ ポートを入力してください。", "1~65535 사이의 프록시 포트를 입력하세요.", "Entrez un port proxy entre 1 et 65535.", "Proxy-Port zwischen 1 und 65535 eingeben.", "Введите порт прокси от 1 до 65535.");
             Extend("check_config_title", "設定を確認", "구성 확인", "Vérifier la configuration", "Konfiguration prüfen", "Проверка настроек");
             Extend("read_current_title", "現在の設定を読み込む", "현재 설정 불러오기", "Lire les paramètres actuels", "Aktuelle Einstellungen lesen", "Загрузить текущие настройки");
             Extend("read_confirm", "現在のネットワーク設定を読み込むと、「{0}」の未保存の IP/DNS 値が上書きされます。\r\n\r\n続行しますか？", "현재 네트워크 설정을 읽으면 “{0}”의 저장되지 않은 IP/DNS 값이 덮어써집니다.\r\n\r\n계속하시겠습니까?", "La lecture des paramètres actuels remplacera les valeurs IP/DNS non enregistrées de « {0} ».\r\n\r\nContinuer ?", "Beim Lesen werden nicht gespeicherte IP-/DNS-Werte von „{0}“ überschrieben.\r\n\r\nFortfahren?", "Текущие настройки заменят несохранённые значения IP/DNS в «{0}».\r\n\r\nПродолжить?");
@@ -289,7 +315,7 @@ namespace QuickIpSwitcher
             Extend("save_failed_message", "設定を保存できません:\r\n\r\n{0}", "구성을 저장할 수 없습니다:\r\n\r\n{0}", "Impossible d'enregistrer la configuration :\r\n\r\n{0}", "Konfiguration konnte nicht gespeichert werden:\r\n\r\n{0}", "Не удалось сохранить настройки:\r\n\r\n{0}");
             Extend("save_failed_exit", "{0}\r\n\r\n終了しますか？", "{0}\r\n\r\n그래도 종료하시겠습니까?", "{0}\r\n\r\nQuitter quand même ?", "{0}\r\n\r\nTrotzdem beenden?", "{0}\r\n\r\nВсё равно выйти?");
             Extend("apply_success_title", "適用完了", "적용됨", "Appliqué", "Angewendet", "Применено");
-            Extend("apply_success_message", "ネットワーク設定を適用しました。\r\n\r\nアダプター: {0}\r\nIP モード: {1}\r\nDNS モード: {2}\r\n\r\n{3}", "네트워크 설정을 적용했습니다.\r\n\r\n어댑터: {0}\r\nIP 모드: {1}\r\nDNS 모드: {2}\r\n\r\n{3}", "Paramètres réseau appliqués.\r\n\r\nAdaptateur : {0}\r\nMode IP : {1}\r\nMode DNS : {2}\r\n\r\n{3}", "Netzwerkeinstellungen wurden angewendet.\r\n\r\nAdapter: {0}\r\nIP-Modus: {1}\r\nDNS-Modus: {2}\r\n\r\n{3}", "Сетевые настройки применены.\r\n\r\nАдаптер: {0}\r\nРежим IP: {1}\r\nРежим DNS: {2}\r\n\r\n{3}");
+            Extend("apply_success_message", "ネットワーク設定を適用しました。\r\n\r\nアダプター: {0}\r\nIP モード: {1}\r\nDNS モード: {2}\r\nプロキシ モード: {3}\r\n\r\n{4}", "네트워크 설정을 적용했습니다.\r\n\r\n어댑터: {0}\r\nIP 모드: {1}\r\nDNS 모드: {2}\r\n프록시 모드: {3}\r\n\r\n{4}", "Paramètres réseau appliqués.\r\n\r\nAdaptateur : {0}\r\nMode IP : {1}\r\nMode DNS : {2}\r\nMode proxy : {3}\r\n\r\n{4}", "Netzwerkeinstellungen wurden angewendet.\r\n\r\nAdapter: {0}\r\nIP-Modus: {1}\r\nDNS-Modus: {2}\r\nProxy-Modus: {3}\r\n\r\n{4}", "Сетевые настройки применены.\r\n\r\nАдаптер: {0}\r\nРежим IP: {1}\r\nРежим DNS: {2}\r\nРежим прокси: {3}\r\n\r\n{4}");
             Extend("apply_failed_title", "適用失敗", "적용 실패", "Échec de l'application", "Anwenden fehlgeschlagen", "Ошибка применения");
             Extend("apply_failed_message", "ネットワーク設定を適用できませんでした。\r\n\r\n{0}", "네트워크 설정을 적용할 수 없습니다.\r\n\r\n{0}", "Impossible d'appliquer les paramètres réseau.\r\n\r\n{0}", "Netzwerkeinstellungen konnten nicht angewendet werden.\r\n\r\n{0}", "Не удалось применить сетевые настройки.\r\n\r\n{0}");
             Extend("apply_exception_message", "ネットワーク設定の適用中にエラーが発生しました:\r\n\r\n{0}", "네트워크 설정을 적용하는 중 오류가 발생했습니다:\r\n\r\n{0}", "Erreur lors de l'application des paramètres :\r\n\r\n{0}", "Fehler beim Anwenden der Netzwerkeinstellungen:\r\n\r\n{0}", "Ошибка при применении сетевых настроек:\r\n\r\n{0}");
@@ -297,6 +323,8 @@ namespace QuickIpSwitcher
             Extend("mode_static", "固定", "고정", "Statique", "Statisch", "Статический");
             Extend("mode_manual", "手動", "수동", "Manuel", "Manuell", "Вручную");
             Extend("mode_unchanged", "変更なし", "변경 안 함", "Inchangé", "Unverändert", "Без изменений");
+            Extend("mode_enabled", "有効", "사용", "Activé", "Aktiviert", "Включено");
+            Extend("mode_disabled", "無効", "사용 안 함", "Désactivé", "Deaktiviert", "Отключено");
             Extend("exit_confirm_title", "終了の確認", "종료 확인", "Confirmer la sortie", "Beenden bestätigen", "Подтверждение выхода");
             Extend("exit_confirm_message", "Quick IP Switcher を終了しますか？", "Quick IP Switcher를 종료하시겠습니까?", "Quitter Quick IP Switcher ?", "Quick IP Switcher beenden?", "Выйти из Quick IP Switcher?");
             Extend("tooltip_add", "新しいネットワークプロファイルを追加します。", "새 네트워크 프로필을 추가합니다.", "Ajouter un profil réseau.", "Neues Netzwerkprofil hinzufügen.", "Добавить новый сетевой профиль.");
@@ -350,6 +378,10 @@ namespace QuickIpSwitcher
             Extend("network_command_timeout", "netsh コマンドがタイムアウトしました。", "netsh 명령 시간이 초과되었습니다.", "Délai dépassé pour la commande netsh.", "Zeitüberschreitung beim netsh-Befehl.", "Истекло время ожидания netsh.");
             Extend("network_return_code", "netsh がエラー コード {0} を返しました。", "netsh에서 오류 코드 {0}을(를) 반환했습니다.", "netsh a retourné le code d'erreur {0}.", "netsh gab Fehlercode {0} zurück.", "netsh вернул код ошибки {0}.");
             Extend("network_command_failed", "{0} コマンドに失敗しました。", "{0} 명령이 실패했습니다.", "Échec de la commande {0}.", "Befehl {0} fehlgeschlagen.", "Ошибка команды {0}.");
+            Extend("proxy_registry_failed", "現在のユーザーのインターネット プロキシ設定を開けません。", "현재 사용자의 인터넷 프록시 설정을 열 수 없습니다.", "Impossible d'ouvrir les paramètres proxy Internet de l'utilisateur.", "Die Internet-Proxy-Einstellungen des Benutzers können nicht geöffnet werden.", "Не удалось открыть параметры интернет-прокси пользователя.");
+            Extend("proxy_verify_failed", "Windows は要求されたプロキシ設定を確認できませんでした。", "Windows에서 요청한 프록시 설정을 확인하지 못했습니다.", "Windows n'a pas confirmé le paramètre proxy demandé.", "Windows hat die angeforderte Proxy-Einstellung nicht bestätigt.", "Windows не подтвердил требуемую настройку прокси.");
+            Extend("proxy_apply_success", "プロキシ設定を適用しました。", "프록시 설정을 적용했습니다.", "Paramètre proxy appliqué.", "Proxy-Einstellung angewendet.", "Настройка прокси применена.");
+            Extend("proxy_apply_failed", "プロキシ設定を適用できません:\r\n{0}", "프록시 설정을 적용할 수 없습니다:\r\n{0}", "Impossible d'appliquer le proxy :\r\n{0}", "Proxy-Einstellungen konnten nicht angewendet werden:\r\n{0}", "Не удалось применить настройки прокси:\r\n{0}");
             Extend("network_not_updated", "Windows から更新後のネットワーク設定が返されていません。", "Windows에서 업데이트된 네트워크 구성을 반환하지 않았습니다.", "Windows n'a pas renvoyé la configuration mise à jour.", "Windows hat die aktualisierte Netzwerkkonfiguration nicht zurückgegeben.", "Windows не вернул обновлённые сетевые настройки.");
             Extend("section_ip", "IP", "IP", "IP", "IP", "IP");
             Extend("section_dns", "DNS", "DNS", "DNS", "DNS", "DNS");
@@ -469,7 +501,25 @@ namespace QuickIpSwitcher
             {
                 index = 0;
             }
-            return values[index];
+            string text = values[index] ?? string.Empty;
+            if (RequiresFieldColon(key))
+            {
+                return text.TrimEnd().EndsWith(":", StringComparison.Ordinal)
+                    ? text
+                    : text + ":";
+            }
+            return text;
+        }
+
+        private static bool RequiresFieldColon(string key)
+        {
+            return string.Equals(key, "ip_address", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(key, "subnet_mask", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(key, "default_gateway", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(key, "preferred_dns", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(key, "alternate_dns", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(key, "proxy_address", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(key, "proxy_port", StringComparison.OrdinalIgnoreCase);
         }
 
         public static string F(string key, params object[] values)

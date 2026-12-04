@@ -28,6 +28,7 @@
     <Compile Include="src\MainForm.cs" />
     <Compile Include="src\NetworkConfigurationService.cs" />
     <Compile Include="src\Program.cs" />
+    <Compile Include="src\ProxyConfigurationService.cs" />
     <Compile Include="src\RenameSetForm.cs" />
     <Compile Include="src\SettingsForm.cs" />
     <Compile Include="src\StartupManager.cs" />
